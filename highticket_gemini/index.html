@@ -2578,19 +2578,27 @@
 
             <div class="form-row">
               <div class="field">
-                <label for="fContact">Direct WhatsApp or Work Email *</label>
-                <input type="text" id="fContact" placeholder="e.g. +65 9123 4567 / jason@..." required>
+                <label for="fWhatsapp">Direct WhatsApp (Preferred for Fast Reply)</label>
+                <input type="tel" id="fWhatsapp" autocomplete="tel" placeholder="e.g. +65 9123 4567">
               </div>
               <div class="field">
-                <label for="fMarket">Primary Market *</label>
-                <select id="fMarket" required>
-                  <option value="Singapore">Singapore (SG)</option>
-                  <option value="Malaysia">Malaysia (MY)</option>
-                  <option value="United States">United States (US)</option>
-                  <option value="Indonesia (Enterprise)">Indonesia (Enterprise / Clinic)</option>
-                  <option value="Other Global">UK / Australia / UAE / Global</option>
-                </select>
+                <label for="fEmail">Work Email</label>
+                <input type="email" id="fEmail" autocomplete="email" placeholder="e.g. jason@apexclinic.sg">
               </div>
+            </div>
+            <div style="margin:-10px 0 14px;font-family:var(--font-mono);font-size:10.5px;color:var(--text-dim-dark);">
+              * Fill both, or at least one contact channel (WhatsApp or Work Email).
+            </div>
+
+            <div class="field">
+              <label for="fMarket">Primary Market *</label>
+              <select id="fMarket" required>
+                <option value="Singapore">Singapore (SG)</option>
+                <option value="Malaysia">Malaysia (MY)</option>
+                <option value="United States">United States (US)</option>
+                <option value="Indonesia (Enterprise)">Indonesia (Enterprise / Clinic)</option>
+                <option value="Other Global">UK / Australia / UAE / Global</option>
+              </select>
             </div>
 
             <div class="form-row">
@@ -2898,7 +2906,9 @@
       e.preventDefault();
       const fullName = document.getElementById('fName').value.trim();
       const brandTarget = document.getElementById('fBrand').value.trim();
-      const contact = document.getElementById('fContact').value.trim();
+      const whatsapp = document.getElementById('fWhatsapp').value.trim();
+      const email = document.getElementById('fEmail').value.trim();
+      const contact = [whatsapp, email].filter(Boolean).join(' | ');
       const market = document.getElementById('fMarket').value;
       const monthlyRevenue = document.getElementById('fRev').value;
       const monthlyAdSpend = document.getElementById('fAds').value;
@@ -2906,6 +2916,14 @@
 
       formError.style.display = 'none';
       formSuccess.style.display = 'none';
+
+      if (!whatsapp && !email) {
+        formError.textContent = 'Please enter your WhatsApp number, Work Email, or both so our senior ops team can reach you.';
+        formError.style.display = 'block';
+        document.getElementById('fWhatsapp').focus();
+        return;
+      }
+
       applySubmitBtn.disabled = true;
       const origLabel = applySubmitBtn.innerHTML;
       applySubmitBtn.textContent = 'Submitting to Senior Engineering Desk...';
@@ -2919,6 +2937,8 @@
             full_name: fullName,
             brand_target: brandTarget,
             contact,
+            email,
+            whatsapp,
             market,
             monthly_revenue: monthlyRevenue,
             monthly_ad_spend: monthlyAdSpend,
@@ -2941,16 +2961,18 @@
           formSuccessMsg.textContent = `Priority review logged for ${fullName} (${brandTarget} · ${market} · ${monthlyRevenue}). Our senior ops team has been alerted and will message you directly within 24 hours.`;
           // Qualified-Only Meta Pixel + CAPI Lead Event ($30k+/mo brand owners only)
           if (window.__fixemTrack) {
-            const isEmail = contact.includes('@');
+            const ud = { fn: fullName };
+            if (email) ud.email = email;
+            if (whatsapp) ud.phone = whatsapp;
             window.__fixemTrack(
               'Lead',
               { content_name: 'Fixem Server 1 Qualified Lead', content_category: 'server-1', value: 4500, currency: 'USD' },
-              isEmail ? { email: contact, fn: fullName } : { phone: contact, fn: fullName }
+              ud
             );
           }
         }
 
-        const waText = `Hi eL Systems, I just submitted application #${refCode} for ${brandTarget} (${market}, ${monthlyRevenue}). Would like to fast-track our 72-Hour Leak Audit / Fit Call.`;
+        const waText = `Fixem Audit — Ref #${refCode} | ${brandTarget} (${market}, ${monthlyRevenue}). Hi eL Systems, I just submitted my application and would like to fast-track our Leak Audit / Fit Call.`;
         waFastTrackBtn.href = `https://wa.me/62895325633487?text=${encodeURIComponent(waText)}`;
 
         formSuccess.style.display = 'block';

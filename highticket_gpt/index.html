@@ -295,14 +295,16 @@ h1{font-size:clamp(38px,10.3vw,51px)}.scene{width:92%}.node{font-size:10px;lette
 <div class="eyebrow">Private enquiry</div><h3 id="request">Choose your next step</h3><p>Tell us about your brand. We’ll use your details to review your request and contact you.</p>
 <form id="review">
 <label>Interested in<select id="plan"><option value="trial">7-day free trial · $0</option><option value="setup">Done-for-you setup · $2,500</option><option value="care">Managed care · $850/month</option></select></label>
-<label>Work email<input id="email" type="email" required autocomplete="email" maxlength="254" placeholder="you@yourbrand.com"></label>
+<label>Work email<input id="email" type="email" autocomplete="email" maxlength="254" placeholder="you@yourbrand.com"></label>
+<label>WhatsApp number<input id="whatsapp" type="tel" autocomplete="tel" maxlength="32" placeholder="+65 9123 4567"></label>
+<p class="note" style="margin:-6px 0 4px">Provide both, or whichever you prefer us to reach you on.</p>
 <label>Brand website<input id="site" required maxlength="180" inputmode="url" placeholder="yourbrand.com" autocomplete="url"></label>
 <label>Monthly sales in USD<select id="size" required><option value="">Choose a range</option><option>Under $30,000</option><option>$30,000 – $99,999</option><option>$100,000 – $499,999</option><option>$500,000+</option></select></label>
 <label>Where do you need help?<select id="issue"><option>Missed enquiries and slow replies</option><option>Checkout and payment issues</option><option>Ads and sales reports disagree</option><option>After-hours coverage</option><option>Help me find the biggest gap</option></select></label>
 <button class="btn" id="submit">Submit request</button>
 <p class="note">No charge today. Paid services require a separate invoice.</p>
 <p role="alert" id="failure" hidden>We couldn’t confirm your request. Please retry or use the email option below.</p>
-<p class="note">Prefer email? Contact <a id="fallback" href="mailto:support@elvisiongroup.com">support@elvisiongroup.com</a> directly.</p></form><div id="receipt" hidden role="status"><h3>Request received</h3><p id="nextSteps"></p><button class="btn" id="done">Done</button></div></dialog>
+<p class="note">Prefer email? Contact <a id="fallback" href="mailto:support@elvisiongroup.com">support@elvisiongroup.com</a> directly.</p></form><div id="receipt" hidden role="status"><h3>Request received</h3><p id="nextSteps"></p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px"><a class="btn" id="waQuick" href="#" target="_blank" rel="noopener">Fast-track on WhatsApp</a><button class="btn ghost" id="done" type="button">Done</button></div></div></dialog>
 <script>
 const $=s=>document.querySelector(s);
 const menu=$('#menu'),links=$('#links'),modal=$('dialog');
@@ -345,6 +347,8 @@ $('#start').onsubmit=e=>{e.preventDefault();requestReview()};
 $('.close').onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal && !modal.matches(':hover')) modal.close()};
 $('#site').oninput=e=>e.target.setCustomValidity('');
+$('#email').oninput=e=>e.target.setCustomValidity('');
+$('#whatsapp').oninput=e=>e.target.setCustomValidity('');
 const intakeURL='https://nlrgdhpmsittuwiiindq.supabase.co/functions/v1/highsales_gpt_intake';
 const publicKey='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5scmdkaHBtc2l0dHV3aWlpbmRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ0NDM2MDUsImV4cCI6MjA4OTgwMzYwNX0.2zDvAe28Ho3BWUZC2Sxk7-PopwW0do2139xelPgEwLo';
 $('#done').onclick=()=>modal.close();
@@ -352,12 +356,15 @@ $('#review').onsubmit=async e=>{
  e.preventDefault();
  const submit=$('#submit'),field=$('#site'),raw=field.value.trim();
  if(submit.disabled)return;
+ const emailVal=$('#email').value.trim(),waVal=$('#whatsapp').value.trim();
+ if(!emailVal && !waVal){$('#whatsapp').setCustomValidity('Enter a work email, a WhatsApp number, or both');$('#whatsapp').reportValidity();return}
+ if(waVal && waVal.replace(/\D/g,'').length<7){$('#whatsapp').setCustomValidity('Enter a valid WhatsApp number with country code');$('#whatsapp').reportValidity();return}
  let url;
  try{
    url=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw);
    if(!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(url.hostname)||url.port||url.username||url.password||url.origin.length>180||raw.includes(' '))throw Error();
  }catch{field.setCustomValidity('Enter a website such as yourbrand.com');field.reportValidity();return}
- const data={p_email:$('#email').value.trim(),p_website:url.origin,p_plan:plan.value,
+ const data={p_email:emailVal||null,p_whatsapp:waVal||null,p_website:url.origin,p_plan:plan.value,
   p_monthly_sales:['','under_30k','30k_99k','100k_499k','500k_plus'][$('#size').selectedIndex],
   p_issue:['replies','checkout','tracking','coverage','diagnosis'][$('#issue').selectedIndex]};
  $('#failure').hidden=true;
@@ -371,16 +378,22 @@ $('#review').onsubmit=async e=>{
    if(!({trial:[0],setup:[1250,2500],care:[850]})[data.p_plan].includes(amount))throw Error();
    // Qualified-Only Meta Pixel + CAPI Lead Event ($30k+/mo brand owners only)
    if(window.__fixemTrack && data.p_monthly_sales && data.p_monthly_sales!=='under_30k'){
-     window.__fixemTrack('Lead',{content_name:'Fixem Server 2 Qualified Lead',content_category:'server-2',value:amount||2500,currency:'USD'},{email:data.p_email});
+     const ud={};
+     if(data.p_email)ud.email=data.p_email;
+     if(data.p_whatsapp)ud.phone=data.p_whatsapp;
+     window.__fixemTrack('Lead',{content_name:'Fixem Server 2 Qualified Lead',content_category:'server-2',value:amount||2500,currency:'USD'},ud);
    }
+   const via=data.p_whatsapp && data.p_email?'WhatsApp or email':(data.p_whatsapp?'WhatsApp':'email');
    $('#nextSteps').textContent=data.p_plan==='trial'?
-     'We’ll contact you by email to arrange your demo. Your seven days start when the demo is delivered.':
-     'Your request is for '+(data.p_plan==='care'?'managed care':'setup')+' at $'+amount.toLocaleString('en-US')+(data.p_plan==='care'?'/month':'')+'. We’ll confirm the scope by email. No payment has been taken.';
+     'We’ll contact you via '+via+' to arrange your demo. Your seven days start when the demo is delivered.':
+     'Your request is for '+(data.p_plan==='care'?'managed care':'setup')+' at $'+amount.toLocaleString('en-US')+(data.p_plan==='care'?'/month':'')+'. We’ll confirm the scope via '+via+'. No payment has been taken.';
+   const ref=payload?.ref_code?('Ref #'+payload.ref_code+' | '):'';
+   $('#waQuick').href='https://wa.me/62895325633487?text='+encodeURIComponent('Fixem Audit — '+ref+data.p_website+' ('+data.p_plan+', '+data.p_monthly_sales+'). Hi, I just submitted my request.');
    $('#review').reset(); $('#start').reset(); $('#review').hidden=true;
    $('#request').textContent='Thank you'; $('#request').nextElementSibling.hidden=true;
    $('#receipt').hidden=false; $('#done').focus();
  }catch{
-   $('#fallback').href='mailto:support@elvisiongroup.com?subject='+encodeURIComponent(data.p_plan+' request')+'&body='+encodeURIComponent([data.p_website,data.p_email,data.p_plan,data.p_monthly_sales,data.p_issue].join('\n'));
+   $('#fallback').href='mailto:support@elvisiongroup.com?subject='+encodeURIComponent(data.p_plan+' request')+'&body='+encodeURIComponent([data.p_website,data.p_email||'',data.p_whatsapp||'',data.p_plan,data.p_monthly_sales,data.p_issue].join('\n'));
    $('#failure').hidden=false;
  }finally{
    clearTimeout(timeout);for(const input of $('#review').elements)input.disabled=false;submit.textContent='Submit request';
