@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixem — Routing...</title>
+  <script>
+    // Local / static fallback if opened without Cloudflare Pages Functions
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var p = (params.get('server') || params.get('s') || params.get('v') || '').toLowerCase();
+      var server = '';
+      if (p === '2' || p === 'server2' || params.has('server2')) {
+        server = '2';
+      } else if (p === '1' || p === 'server1' || params.has('server1')) {
+        server = '1';
+      } else {
+        var saved = localStorage.getItem('fixem_srv');
+        if (saved === '1' || saved === '2') {
+          server = saved;
+        } else {
+          server = Math.random() < 0.5 ? '1' : '2';
+          localStorage.setItem('fixem_srv', server);
+        }
+      }
+      var folder = server === '2' ? 'highticket_gpt' : 'highticket_gemini';
+      window.location.replace('./' + folder + '/' + window.location.search + window.location.hash);
+    })();
+  </script>
+</head>
+<body style="background:#09090B;color:#F4F4F5;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;">
+  <noscript>
+    <p><a href="./highticket_gemini/" style="color:#fff;">Server 1</a> | <a href="./highticket_gpt/" style="color:#fff;">Server 2</a></p>
+  </noscript>
+</body>
+</html>

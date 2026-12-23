@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EL Vision — Sales Operations for Brand Owners</title>
+<meta name="description" content="We find and fix missed enquiries, stalled checkouts and unreliable sales tracking for established brands. Get a private review of your sales process.">
+<style>
+*{box-sizing:border-box}
+:root{--blue:#2158f5;--ink:#0b152d;--muted:#53617a;--line:#dfe6f1}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;font:16px/1.55 'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:white}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #77adff;outline-offset:4px}
+.wrap{width:min(1140px,90%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#fffffff5;backdrop-filter:blur(12px);border-bottom:1px solid #edf0f6}
+nav,.links,.logo,.btn,.row,footer .wrap{display:flex;align-items:center}
+nav,footer .wrap{justify-content:space-between;height:78px}
+.logo{gap:9px;font-size:24px;font-weight:750;letter-spacing:-1.35px;white-space:nowrap}
+.logo svg{width:37px;height:37px;color:var(--blue)}
+.links{gap:35px;font-size:14px;font-weight:500}
+.links a:hover,footer a:hover{color:var(--blue)}
+.btn{display:inline-flex;gap:14px;justify-content:center;font-size:15px;font-weight:600;letter-spacing:-.25px;background:var(--blue);color:white;padding:14px 22px;border-radius:11px;box-shadow:inset 0 1px 2px #ffffff45,0 3px 6px #1347de20;transition:.2s}
+.btn:hover{background:#1647d8;transform:translateY(-1px)}
+.btn:after{content:"→";font:20px/1 Arial}
+nav .btn{font-size:14px;padding:12px 18px}
+#menu{display:none}
+.hero{text-align:center;overflow:hidden;padding:clamp(56px,6.3vw,96px) 0 34px;background:linear-gradient(white 43%,#f5f9ff 85%,white)}
+.badge{display:inline-flex;gap:10px;align-items:center;color:#294d96;font-size:13px;font-weight:550;border-radius:30px;padding:6px 14px;border:1px solid #dae5fd;background:#f6f9ff}
+.badge:before{content:"";background:#2862ff;border-radius:100%;width:7px;height:7px;box-shadow:0 0 0 4px #e2ebff}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:600;letter-spacing:-.063em;line-height:1.035;text-wrap:balance}
+h1{font-size:clamp(50px,6.15vw,92px);margin:24px auto 21px}
+em{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:var(--blue);letter-spacing:-.06em}
+p{color:var(--muted)}
+.lede{font-size:clamp(17px,1.42vw,21px);max-width:654px;line-height:1.5;margin:auto;letter-spacing:-.35px;text-wrap:balance}
+.start{display:flex;background:white;align-items:center;padding:6px;border:1px solid #ccd6e7;box-shadow:0 5px 20px #213e7610,0 1px 4px #10204408;border-radius:17px;max-width:544px;margin:30px auto 12px}
+.start:focus-within{border-color:var(--blue)}
+.start input{width:0;flex:1;border:0;outline:0;padding:0 9px;background:none}
+.start svg{width:21px;margin-left:12px;color:#77859d}
+.note{font-size:13px;color:#657289}
+.scene{position:relative;width:min(980px,94%);height:260px;margin:38px auto 0;isolation:isolate}
+.scene:before{content:"";position:absolute;inset:-45px -22%;background:radial-gradient(#98b7f9 1px,transparent 1.25px) center/17px 17px;mask-image:radial-gradient(ellipse,#0007,transparent 72%);z-index:-2}
+.wires{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#adc6fd;stroke-width:1.5;z-index:-1}
+.flow{stroke:#336eff;stroke-width:2.6;stroke-dasharray:8 342;stroke-linecap:round;animation:run 5s linear infinite}
+@keyframes run{to{stroke-dashoffset:-350}}
+.hub,.hub:before,.hub:after{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.hub{display:grid;place-items:center;width:110px;height:110px;background:linear-gradient(145deg,#598bff,#1c55f6 60%,#0032cc);border-radius:29px;box-shadow:inset 0 2px 4px #ffffff90,0 0 0 7px white,0 0 0 8px #bed2ff,0 16px 34px #1f54e650;color:white}
+.hub svg{width:70%;height:70%}
+.hub:before,.hub:after{content:"";width:175%;height:175%;border:1px solid #d4e1ff;border-radius:100%;z-index:-1}
+.hub:after{width:230%;height:230%;border-style:dashed}
+.nodes{position:absolute;inset:0 auto 0 0;width:30%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;padding:4px 0}
+.nodes.right{left:auto;right:0;align-items:flex-start}
+.node{display:flex;align-items:center;gap:13px;padding:13px 20px;background:white;border:1px solid #dfE7f5;box-shadow:0 6px 16px #2748840c,0 2px 4px #27488407;border-radius:15px;font-size:16px;letter-spacing:-.4px;font-weight:550;height:60px;white-space:nowrap}
+.node:nth-child(2){margin-right:22%}
+.right .node:nth-child(2){margin:0 0 0 22%}
+.node svg{width:30px;height:30px}
+.node i{font: bold 16px/26px Arial;color:#0ba56f;background:#dcf8ec;width:26px;border-radius:50%}
+.section{padding:104px 0;border-top:1px solid var(--line)}
+.eyebrow{color:var(--blue);font-size:12px;text-transform:uppercase;letter-spacing:1.6px;font-weight:700;margin-bottom:18px}
+h2{font-size:clamp(38px,4.2vw,62px)}
+h3{font-size:23px;line-height:1.2;letter-spacing:-.9px;margin-bottom:12px}
+.intro{max-width:650px;font-size:18px;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+article{border:1px solid var(--line);border-radius:22px;padding:30px}
+article b{display:block;margin:24px 0 6px;color:var(--blue);font-size:14px}
+article svg{width:44px;height:44px;display:block;color:var(--blue);background:#eef4ff;padding:10px;border-radius:12px;margin-bottom:35px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+.pale{background:#f5f8fe}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:start}
+.steps button{display:block;text-align:left;padding:18px 0;width:100%;border-bottom:1px solid #cdd9ef;font-size:19px;font-weight:550;letter-spacing:-.5px}
+.steps button:first-child{margin-top:22px}
+.steps button:before{content:attr(data-n);font-size:13px;margin-right:22px}
+.steps button:after{content:"↗";float:right}
+.steps button[aria-pressed=true]{color:var(--blue);border-color:currentColor}
+.panel{background:white;border-radius:25px;padding:42px;border:1px solid var(--line);box-shadow:0 18px 48px #2237770a}
+.panel h3{font-size:31px}
+.panel ul{padding:0;margin:30px 0;list-style:none}
+.panel li{padding:10px 0;display:flex;gap:12px}
+.panel li:before{content:"✓";color:var(--blue)}
+.panel strong{display:block;font-size:14px;margin-bottom:6px}
+.output{border-radius:14px;background:#f0f5ff;color:#294781;padding:20px}
+.dark{background:#0c1834;color:white}
+.dark p{color:#bac8e4}
+.dark .eyebrow,.dark em{color:#8fb3ff}
+.dark .btn{margin-top:26px}
+.row{gap:20px;padding:21px 0;border-bottom:1px solid #31405b}
+.row span{font-size:24px;color:#90b6ff}
+.row strong{display:block;font-size:19px}
+details{border-bottom:1px solid var(--line)}
+summary{font-weight:550;font-size:18px;list-style:none;padding:21px 24px 21px 0;position:relative;letter-spacing:-.4px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:0;color:var(--blue)}
+details[open] summary:after{content:"−"}
+details p{padding:0 10px 24px 0}
+.center{text-align:center}
+.center p{margin:20px auto 28px;max-width:540px}
+footer{font-size:14px}
+dialog{padding:32px;border:0;border-radius:22px;width:min(460px,94%);color:var(--ink);box-shadow:0 24px 90px #00194730}
+dialog::backdrop{background:#06143388;backdrop-filter:blur(4px)}
+.close{position:absolute;right:18px;top:10px;font-size:28px}
+dialog label{display:block;font-size:14px;font-weight:550;margin:16px 0}
+dialog input,select{display:block;margin-top:5px;border-radius:9px;width:100%;border:1px solid #bac7dc;padding:11px;background:white;font-size:16px}
+dialog .btn{width:100%;margin:6px 0 12px}
+dialog a{color:var(--blue)}
+@media(max-width:900px){
+.links{gap:18px}.grid{grid-template-columns:1fr}.split{gap:32px}.node{font-size:14px;padding:10px;gap:7px}.panel{padding:26px}.hub{width:88px;height:88px}
+}
+@media(max-width:760px){
+nav{height:66px}.logo{font-size:21px}.logo svg{width:30px}nav .btn{margin-left:auto;font-size:12px;padding:10px 12px;gap:6px}
+#menu{display:block;margin-left:14px;font-size:22px}
+.links{display:none;position:absolute;inset:66px 0 auto;padding:22px 5%;background:white;border-bottom:1px solid var(--line)}
+.links.open{display:grid}
+.hero{padding:48px 0 22px}.badge{font-size:11px}
+h1{font-size:clamp(42px,8.9vw,62px)}.lede{font-size:17px;max-width:480px}
+.start{margin-top:23px}.start svg{display:none}.start .btn{padding:13px 12px;font-size:13px;gap:6px}
+.scene{height:200px;margin-top:28px}.nodes{padding:5px 0}.node{height:42px;font-size:12px;border-radius:10px;padding:7px;gap:5px}.node svg{width:21px;height:21px}.node i{width:17px;font-size:11px;line-height:17px}
+.node:nth-child(2){margin-right:9%}.right .node:nth-child(2){margin-left:9%}
+.hub{width:64px;height:64px;border-radius:18px}
+.split{grid-template-columns:1fr}.section{padding:64px 0}
+footer .wrap{height:auto;padding:30px 0;flex-wrap:wrap;gap:14px}
+}
+@media(max-width:520px){
+h1{font-size:clamp(38px,10.3vw,51px)}.scene{width:92%}.node{font-size:10px;letter-spacing:-.3px;padding:5px}.hub{width:50px;height:50px;border-radius:14px}.node:nth-child(2),.right .node:nth-child(2){margin:0}.note{font-size:12px}.start input{font-size:15px;padding:0 5px}.start .btn:after,nav .btn:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow{animation:none}}
+[hidden]{display:none!important}
+.offer{display:block;text-align:center;background:#102451;color:white;font-size:14px;padding:10px 14px}
+.offer strong{color:#aecaff}.offer u{margin-left:10px;text-underline-offset:3px}
+#pricing{text-align:center}
+#pricing .grid{text-align:left;gap:20px}
+#pricing article{display:flex;flex-direction:column;padding:30px 26px}
+#pricing .featured{background:#f4f7ff;border:2px solid var(--blue);box-shadow:0 12px 40px #1048ed10}
+.price{font-size:46px;font-weight:650;letter-spacing:-2.5px;line-height:1.25}
+.price small{font-size:14px;letter-spacing:0;font-weight:500}
+.priceinfo{font-size:14px;font-weight:600;color:var(--blue);margin:4px 0 20px}
+.priceinfo del{color:var(--muted);margin-right:5px}
+#pricing ul{padding:0;list-style:none;margin:20px 0 30px}
+#pricing li{display:flex;gap:10px;margin:9px 0;font-size:15px}
+#pricing li:before{content:"✓";color:var(--blue);font-weight:bold}
+#pricing .btn{margin-top:auto}
+#pricing .secondary{background:white;color:var(--blue);border:1px solid #c1d1ff}
+.guarantee{max-width:760px;margin:38px auto 0}
+.guarantee p{font-size:15px;margin-bottom:12px}
+.guarantee a{color:var(--blue);text-decoration:underline}
+@media(max-width:980px){#pricing .grid{grid-template-columns:1fr;max-width:550px;margin-inline:auto}.offer{font-size:12px}}
+#order-story figure{margin:0;min-width:0}
+#order-story img{display:block;width:100%;height:auto;border-radius:18px}
+#order-story figcaption{padding:22px 4px 0}
+#order-story .eyebrow{margin-bottom:12px}
+@media(max-width:900px){#order-story .grid{gap:36px;max-width:600px;margin-inline:auto}}
+</style>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 48 48"><path fill="currentColor" d="M2 10 16 3l15 7-14 7zm0 14 14-7 15 7-14 7zm0 14 14-7 15 7-14 7zm19-20 24-12v12L33 24zm0 14 24-12v12L33 38z"/></symbol></svg>
+<a class="offer" data-promo hidden href="#pricing"><strong>New Year 2027</strong> &nbsp; Get 50% off your first setup through January 31. <u>See pricing →</u></a>
+<header><nav class="wrap">
+<a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>EL Vision</a>
+<div id="links" class="links"><a href="#solutions">What we fix</a><a href="#method">How it works</a><a href="#fit">Who it's for</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+<button class="btn apply">Request free trial</button><button id="menu" aria-label="Toggle menu" aria-controls="links" aria-expanded="false">☰</button>
+</nav></header>
+<main>
+<section class="hero">
+<div class="wrap">
+<div class="badge">For brand owners doing $30k+ a month</div>
+<h1>Your brand is bleeding sales.<br><em>We stop the leaks.</em></h1>
+<p class="lede">We find where customers drop out between your ads, inbox and checkout. Then our team fixes it and runs the follow-up for you.</p>
+<form class="start" id="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><input type="text" inputmode="url" aria-label="Brand website" placeholder="yourbrand.com" maxlength="180" autocomplete="url"><button class="btn">Request free trial</button></form>
+<p class="note">7-day free trial · No card required · <a href="#pricing" style="color:var(--blue)">See pricing →</a></p>
+</div>
+<div class="scene" role="img" aria-label="EL Vision connects your Meta ads, WhatsApp conversations and Shopify orders to lead tracking, replies and payment checks.">
+<svg class="wires" viewBox="0 0 980 260" preserveAspectRatio="none" aria-hidden="true">
+<g id="paths"><path d="M278 34H340C413 34 371 130 454 130H526C609 130 567 34 640 34H702"/><path d="M217 130H763"/><path d="M278 226H340C413 226 371 130 454 130H526C609 130 567 226 640 226H702"/></g><use href="#paths" class="flow"/>
+</svg>
+<div class="nodes">
+<div class="node"><svg viewBox="0 0 36 30"><path d="M18 15C14 8 12 5 9 5 4 5 1 15 2 21 3 26 8 27 11 24 16 19 21 5 27 5 32 5 35 15 34 21 33 27 27 27 24 23Z" stroke="#0979f7" stroke-width="3.8" fill="none"/></svg>Meta Ads</div>
+<div class="node"><svg viewBox="0 0 32 32"><path fill="#20c766" d="M2 31l2-8a14.5 14.5 0 1 1 5 5z"/><path fill="white" d="M11 8q-6 3 1 11t12 3q1-2 0-3l-5-2-2 2q-4-2-5-5l2-2-2-4z"/></svg>WhatsApp</div>
+<div class="node"><svg viewBox="0 0 32 34"><path d="M9 12C9 0 19-2 19 10M13 11C14 0 23 1 23 10" stroke="#89b947" stroke-width="1.7" fill="none"/><path d="M5 10 22 5l5 4 3 23-9 1-19-4z" fill="#92c146"/><path fill="#609526" d="M22 5l5 4 3 23-9 1z"/><text x="7" y="26" fill="white" font-size="18" font-weight="bold" font-style="italic">S</text></svg>Shopify</div>
+</div>
+<div class="hub"><svg><use href="#mark"/></svg></div>
+<div class="nodes right"><div class="node"><i>✓</i>Lead tracked</div><div class="node"><i>✓</i>Reply sent</div><div class="node"><i>✓</i>Payment verified</div></div>
+</div>
+</section>
+<section class="section" id="solutions"><div class="wrap">
+<div class="eyebrow">The missing specialist</div>
+<h2>Everyone owns a channel.<br>Who owns <em>the whole sale?</em></h2>
+<p class="intro">Your agency sees a click. Support sees a conversation. Finance sees an unpaid order. When nobody connects those three records, the job lands on you. We take it off your desk.</p>
+<div class="grid">
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4zM8 9h8m-8 4h5"/></svg><h3>The late-night question</h3><p>Someone asks about sizing at 11 pm. By the time your team opens the inbox, the buyer has moved on.</p><b>We handle the first reply</b><p>We build answers from your product guide. Unusual requests go to a named specialist with the conversation attached.</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 13h11l3-9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><h3>The stalled checkout</h3><p>A buyer gets a payment error. Your store records an abandoned cart, and support never hears about it.</p><b>We check what happened</b><p>We verify the order status, route payment issues to the right person and stop reminders as soon as payment clears.</p></article>
+<article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V5m5 11V9"/></svg><h3>The sale counted twice</h3><p>Your ad report shows two purchases. The bank shows one. Now you have to decide which campaign deserves more budget.</p><b>We reconcile the numbers</b><p>We compare tracking events with real orders, flag duplicates and show you which sales still have an unknown source.</p></article>
+</div></div></section>
+<section class="section pale" id="method"><div class="wrap split">
+<div><div class="eyebrow">Our done-for-you process</div><h2>Built for your brand.<br><em>Run by our team.</em></h2>
+<div class="steps"><button data-n="01" aria-pressed="true">Trace the customer journey</button><button data-n="02" aria-pressed="false">Build the fix</button><button data-n="03" aria-pressed="false">Test it together</button><button data-n="04" aria-pressed="false">Run it every day</button></div></div>
+<div class="panel" aria-live="polite"><div class="eyebrow" id="step">Step 01 / Discovery</div><h3>Follow one real order.</h3>
+<p id="explain">We sit down with your team and follow a recent enquiry from the original ad to the payment record. Then we check where the same problem keeps happening.</p>
+<ul id="tasks"><li>Map the tools and people involved</li><li>Review a sample of anonymised orders</li><li>Rank issues by cost and frequency</li></ul>
+<div class="output"><strong>What you get</strong><span id="result">A short list of gaps, the evidence behind each one and a fixed scope for the first repair.</span></div></div>
+</div></section>
+<section class="section" id="order-story" aria-labelledby="story-title">
+<div class="wrap">
+<div class="eyebrow">A skincare store example</div>
+<h2 id="story-title">“I paid. <em>Did my order go through?”</em></h2>
+<div class="grid">
+<figure>
+<img src="images/pain.webp" width="1050" height="700" loading="lazy" decoding="async" alt="Reply overdue. A skincare brand owner checks her phone at the packing table late at night.">
+<figcaption><div class="eyebrow">01 · The problem</div><h3>A customer is still waiting</h3><p>It’s 11 pm. A buyer has a payment receipt, but your store still shows an unpaid order. The customer’s message is buried in your inbox.</p></figcaption>
+</figure>
+<figure>
+<img src="images/process.webp" width="1050" height="700" loading="lazy" decoding="async" alt="Checking order. Two operations specialists review the order together on a laptop.">
+<figcaption><div class="eyebrow">02 · Our process</div><h3>We trace the payment</h3><p>Our automation acknowledges the message and pauses payment reminders. We match the order number and amount against the payment provider’s records. A specialist reviews any mismatch.</p></figcaption>
+</figure>
+<figure>
+<img src="images/solution.webp" width="1050" height="700" loading="lazy" decoding="async" alt="Payment verified. The owner packs the confirmed order for dispatch in the morning.">
+<figcaption><div class="eyebrow">03 · The solution</div><h3>One clear answer for everyone</h3><p>Once the provider confirms payment, we update the store and send the buyer a confirmation. Your packing team sees the order ready to ship.</p></figcaption>
+</figure>
+</div></div></section>
+<section id="fit" class="section dark"><div class="wrap split">
+<div><div class="eyebrow">Exclusively for brand owners</div><h2>Ready to stop being <em>the backup plan?</em></h2><p class="intro">If you’re still checking orders from bed because you’re the only person who knows how everything fits together, this is the team you’ve been waiting for.</p><button class="btn apply">Request free trial</button></div>
+<div><div class="row"><span>01</span><div><strong>US$30,000+ in monthly sales</strong><p>You have a proven offer, regular orders and a team serving customers.</p></div></div>
+<div class="row"><span>02</span><div><strong>Customers move between channels</strong><p>Your buyers discover you through ads, ask questions in DMs and pay through a separate checkout.</p></div></div>
+<div class="row"><span>03</span><div><strong>You want someone to own the work</strong><p>You approve the rules and exceptions. We build, monitor and maintain the workflows you choose.</p></div></div>
+<div class="row"><span>04</span><div><strong>You want a clear morning update</strong><p>See what was handled overnight, what still needs a human decision and which payments were confirmed.</p></div></div></div>
+</div></section>
+<section id="pricing" class="section"><div class="wrap">
+<div class="eyebrow">Pricing · All prices in USD</div>
+<h2>Try it free. <em>Decide in a week.</em></h2>
+<div class="grid">
+<article><h3>7-day free trial</h3><div class="price">$0</div>
+<div class="priceinfo">No card. No automatic upgrade.</div>
+<p>See how we’d handle one problem in your business before you commit.</p>
+<ul><li>Review of your public sales journey</li><li>One workflow demo using sample data</li><li>Seven days to try it from delivery</li></ul>
+<button class="btn apply secondary" data-plan="trial">Request free trial</button></article>
+<article class="featured"><h3>Done-for-you setup</h3>
+<div class="price"><span id="setupPrice">$2,500</span> <small>one time</small></div>
+<div class="priceinfo"><span data-promo hidden><del>$2,500</del> New Year · 50% off</span><span id="regular">Fixed price for one workflow</span></div>
+<p>We build and launch one sales workflow for one brand in your existing tools.</p>
+<ul><li>Connect up to two approved tools</li><li>Test replies and human handoffs</li><li>Team walkthrough and written guide</li><li>7-day money-back guarantee</li></ul>
+<button class="btn apply" data-plan="setup" id="setupButton">Request setup</button></article>
+<article><h3>Managed care</h3><div class="price">$850 <small>/ month</small></div>
+<div class="priceinfo">Optional after setup</div>
+<p>Our team keeps the workflow running and handles exceptions with you.</p>
+<ul><li>24/7 automated monitoring</li><li>Human review during agreed hours</li><li>Weekly performance report</li><li>Cancel before your next billing date</li></ul>
+<button class="btn apply secondary" data-plan="care">Discuss managed care</button></article>
+</div>
+<div class="guarantee"><h3>7-day money-back guarantee</h3>
+<p>If you change your mind within 7 days (168 hours) of your first setup payment, email <a href="mailto:support@elvisiongroup.com?subject=Setup%20refund">support@elvisiongroup.com</a> with your invoice number. We’ll refund the full setup fee you paid. No explanation needed.</p>
+<p>The guarantee covers setup only. Monthly care and any separately approved third-party charges are excluded.</p>
+<p data-promo hidden>New clients who send a setup request by January 31, 2027 at 11:59 pm Jakarta time get 50% off one setup per brand. Trial requests alone don’t reserve the discount. Monthly care stays at $850.</p>
+</div></div></section>
+<section id="faq" class="section"><div class="wrap split">
+<div><div class="eyebrow">Owner questions</div><h2>Before we <em>get started.</em></h2></div>
+<div>
+<details open><summary>Who’s working when my team is asleep?</summary><p>AI handles approved replies and automated checks 24/7. Human specialists investigate exceptions and manage escalations. If you need round-the-clock human coverage too, we confirm staffing, response times and cost with you before launch.</p></details>
+<details><summary>Do I need to replace my existing tools?</summary><p>We start with your store, messaging accounts and payment records. We check the available integrations before quoting any build. You approve any change to your tools or subscriptions.</p></details>
+<details><summary>What decisions stay with me?</summary><p>You control pricing, refund policy, discounts and brand voice. We document what the system can do on its own and who signs off when a case falls outside those rules.</p></details>
+<details><summary>What happens when the free trial ends?</summary><p>The demo closes after seven days. Nothing goes live and you won’t be charged. If you decide to move forward, we confirm the scope and send a separate setup invoice. The refund window starts when you pay that invoice.</p></details>
+<details><summary>How do we know the work is paying off?</summary><p>We agree on a baseline before making changes. Depending on the problem, we track unanswered enquiries, time to first response, verified payments or discrepancies. We separate confirmed orders from estimates of additional sales.</p></details>
+<details><summary>What information do you need?</summary><p>Start with your website and the problem you see. Please leave out passwords and customer details. If we need internal data later, we agree on access, retention and permissions first.</p></details>
+</div></div></section>
+<section class="section pale center"><div class="wrap"><h2>Let us take the next shift.</h2><p>Tell us the one thing you’re tired of checking every night. We’ll start there.</p><button class="btn apply">Request free trial</button></div></section>
+</main>
+<footer><div class="wrap"><a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>EL Vision</a><a href="mailto:support@elvisiongroup.com">support@elvisiongroup.com</a><span>© 2026 EL Vision Group</span></div></footer>
+<dialog aria-labelledby="request"><button class="close" aria-label="Close">×</button>
+<div class="eyebrow">Private enquiry</div><h3 id="request">Choose your next step</h3><p>Tell us about your brand. We’ll use your details to review your request and contact you.</p>
+<form id="review">
+<label>Interested in<select id="plan"><option value="trial">7-day free trial · $0</option><option value="setup">Done-for-you setup · $2,500</option><option value="care">Managed care · $850/month</option></select></label>
+<label>Work email<input id="email" type="email" required autocomplete="email" maxlength="254" placeholder="you@yourbrand.com"></label>
+<label>Brand website<input id="site" required maxlength="180" inputmode="url" placeholder="yourbrand.com" autocomplete="url"></label>
+<label>Monthly sales in USD<select id="size" required><option value="">Choose a range</option><option>Under $30,000</option><option>$30,000 – $99,999</option><option>$100,000 – $499,999</option><option>$500,000+</option></select></label>
+<label>Where do you need help?<select id="issue"><option>Missed enquiries and slow replies</option><option>Checkout and payment issues</option><option>Ads and sales reports disagree</option><option>After-hours coverage</option><option>Help me find the biggest gap</option></select></label>
+<button class="btn" id="submit">Submit request</button>
+<p class="note">No charge today. Paid services require a separate invoice.</p>
+<p role="alert" id="failure" hidden>We couldn’t confirm your request. Please retry or use the email option below.</p>
+<p class="note">Prefer email? Contact <a id="fallback" href="mailto:support@elvisiongroup.com">support@elvisiongroup.com</a> directly.</p></form><div id="receipt" hidden role="status"><h3>Request received</h3><p id="nextSteps"></p><button class="btn" id="done">Done</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const menu=$('#menu'),links=$('#links'),modal=$('dialog');
+function toggleMenu(open){
+ links.classList.toggle('open',open);
+ menu.setAttribute('aria-expanded',String(open));
+ menu.textContent=open?'×':'☰';
+}
+menu.onclick=()=>toggleMenu(!links.classList.contains('open'));
+links.onclick=()=>toggleMenu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape') toggleMenu(false)});
+const plan=$('#plan');
+function updateOffer(){
+ const active=Date.now()<Date.parse('2027-02-01T00:00:00+07:00');
+ document.querySelectorAll('[data-promo]').forEach(el=>el.hidden=!active);
+ $('#regular').hidden=active;
+ $('#setupPrice').textContent=active?'$1,250':'$2,500';
+ $('#setupButton').textContent=active?'Get 50% off setup':'Request setup';
+ plan.options[1].textContent=active?'New Year setup · $1,250 (50% off)':'Done-for-you setup · $2,500';
+}
+updateOffer();
+document.addEventListener('visibilitychange',updateOffer);
+function requestReview(event){
+ if($('#submit').disabled){modal.showModal();return}
+ $('#fallback').href='mailto:support@elvisiongroup.com';
+ $('#review').hidden=false;
+ $('#receipt').hidden=true;
+ $('#failure').hidden=true;
+ $('#request').nextElementSibling.hidden=false;
+ $('#request').textContent='Choose your next step';
+ updateOffer();
+ plan.value=event?.currentTarget?.dataset.plan||'trial';
+ toggleMenu(false);
+ if($('#start input').value.trim()) $('#site').value=$('#start input').value.trim();
+ modal.showModal();
+ $('#site').focus();
+}
+document.querySelectorAll('.apply').forEach(b=>b.onclick=requestReview);
+$('#start').onsubmit=e=>{e.preventDefault();requestReview()};
+$('.close').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal && !modal.matches(':hover')) modal.close()};
+$('#site').oninput=e=>e.target.setCustomValidity('');
+const intakeURL='https://nlrgdhpmsittuwiiindq.supabase.co/rest/v1/rpc/highsales_gpt_submit';
+const publicKey='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5scmdkaHBtc2l0dHV3aWlpbmRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ0NDM2MDUsImV4cCI6MjA4OTgwMzYwNX0.2zDvAe28Ho3BWUZC2Sxk7-PopwW0do2139xelPgEwLo';
+$('#done').onclick=()=>modal.close();
+$('#review').onsubmit=async e=>{
+ e.preventDefault();
+ const submit=$('#submit'),field=$('#site'),raw=field.value.trim();
+ if(submit.disabled)return;
+ let url;
+ try{
+   url=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw);
+   if(!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(url.hostname)||url.port||url.username||url.password||url.origin.length>180||raw.includes(' '))throw Error();
+ }catch{field.setCustomValidity('Enter a website such as yourbrand.com');field.reportValidity();return}
+ const data={p_email:$('#email').value.trim(),p_website:url.origin,p_plan:plan.value,
+  p_monthly_sales:['','under_30k','30k_99k','100k_499k','500k_plus'][$('#size').selectedIndex],
+  p_issue:['replies','checkout','tracking','coverage','diagnosis'][$('#issue').selectedIndex]};
+ $('#failure').hidden=true;
+ for(const input of $('#review').elements)input.disabled=true; submit.textContent='Submitting…';
+ const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),15000);
+ try{
+   const res=await fetch(intakeURL,{method:'POST',headers:{apikey:publicKey,Authorization:'Bearer '+publicKey,'Content-Type':'application/json'},body:JSON.stringify(data),signal:ctl.signal});
+   if(!res.ok)throw Error();
+   const amount=await res.json();
+   if(!({trial:[0],setup:[1250,2500],care:[850]})[data.p_plan].includes(amount))throw Error();
+   $('#nextSteps').textContent=data.p_plan==='trial'?
+     'We’ll contact you by email to arrange your demo. Your seven days start when the demo is delivered.':
+     'Your request is for '+(data.p_plan==='care'?'managed care':'setup')+' at $'+amount.toLocaleString('en-US')+(data.p_plan==='care'?'/month':'')+'. We’ll confirm the scope by email. No payment has been taken.';
+   $('#review').reset(); $('#start').reset(); $('#review').hidden=true;
+   $('#request').textContent='Thank you'; $('#request').nextElementSibling.hidden=true;
+   $('#receipt').hidden=false; $('#done').focus();
+ }catch{
+   $('#fallback').href='mailto:support@elvisiongroup.com?subject='+encodeURIComponent(data.p_plan+' request')+'&body='+encodeURIComponent([data.p_website,data.p_email,data.p_plan,data.p_monthly_sales,data.p_issue].join('\n'));
+   $('#failure').hidden=false;
+ }finally{
+   clearTimeout(timeout);for(const input of $('#review').elements)input.disabled=false;submit.textContent='Submit request';
+ }
+};
+const buttons=document.querySelectorAll('.steps button');
+const stages=[
+ [$('#step').textContent,$('.panel h3').textContent,$('#explain').textContent,Array.from(document.querySelectorAll('#tasks li'),li=>li.textContent),$('#result').textContent],
+ ['Step 02 / Implementation','Connect the missing pieces.','We build the first repair around your current tools. For a stalled checkout, that might mean checking payment status before sending a single reminder.',['Connect the approved data sources','Write replies in your brand voice','Assign a person to every exception'],'A working flow with clear ownership, approval rules and a way to pause it.'],
+ ['Step 03 / Validation','Put the difficult cases through it.','We run test orders with your team before customers see any changes. You approve the messages and decide which situations need a person.',['Test duplicate and delayed payments','Check opt-outs and handoffs','Compare the report with your order records'],'A test log, a walkthrough for your team and a launch decision you control.'],
+ ['Step 04 / Managed service','Wake up to a shorter list.','On an ongoing plan, automation checks your agreed workflows 24/7. Our specialists review exceptions during your coverage hours and keep the rules up to date.',['Monitor failed tasks and stalled orders','Escalate sensitive cases to a named person','Reconcile payments and report open issues'],'A morning summary of what was handled, what is unresolved and what requires your approval.']
+];
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+ const [step,title,copy,tasks,result]=stages[i];
+ $('#step').textContent=step;$('.panel h3').textContent=title;$('#explain').textContent=copy;
+ $('#tasks').replaceChildren(...tasks.map(t=>{let li=document.createElement('li');li.textContent=t;return li}));
+ $('#result').textContent=result;
+});
+</script>
+</body>
+</html>

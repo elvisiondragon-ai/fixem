@@ -1,0 +1,2717 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eL Systems | Done-For-You AI Revenue Recovery & 24/7 Operations for Brand Owners</title>
+  <meta name="description" content="Your paid traffic is bleeding high-ticket leads every night—and no specialist exists to own the gap. Done-For-You 24/7 Human + AI lead recovery, WhatsApp/IG concierge, and server-side Meta CAPI built exclusively for established brand owners.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #09090B;
+      --bg-dark-2: #101014;
+      --bg-dark-card: #141418;
+      --bg-dark-elevated: #1A1A20;
+      --border-dark: rgba(255, 255, 255, 0.09);
+      --border-dark-strong: rgba(255, 255, 255, 0.16);
+
+      --bg-light: #F4F2EE;
+      --bg-light-card: #FFFFFF;
+      --bg-light-subtle: #EAE6DF;
+      --border-light: rgba(20, 20, 19, 0.10);
+      --border-light-strong: rgba(20, 20, 19, 0.18);
+
+      --text-on-dark: #F4F4F5;
+      --text-muted-dark: #9A9994;
+      --text-dim-dark: #6B6B73;
+
+      --text-on-light: #141413;
+      --text-muted-light: #575652;
+      --text-dim-light: #8B8A86;
+
+      --red: #DC2626;
+      --red-soft: rgba(220, 38, 38, 0.14);
+      --red-border: rgba(220, 38, 38, 0.35);
+
+      --green: #16A34A;
+      --green-bright: #4ADE80;
+      --green-soft: rgba(22, 163, 74, 0.14);
+      --green-border: rgba(74, 222, 128, 0.30);
+
+      --blue: #2F6BFF;
+      --blue-soft: rgba(47, 107, 255, 0.14);
+
+      --amber: #D97706;
+      --amber-soft: rgba(217, 119, 6, 0.14);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --max-w: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; overflow-x: hidden; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .mono { font-family: var(--font-mono); }
+
+    /* Subtle motion - ALWAYS visible by default (never hides content if JS is off/delayed) */
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Navigation */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 9, 11, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #FFFFFF;
+      color: #09090B;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.04em;
+    }
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--green-bright);
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 13.5px;
+      color: var(--text-muted-dark);
+    }
+    .nav-links a:hover { color: #FFFFFF; }
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 18px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: #FFFFFF;
+      color: #09090B;
+    }
+    .btn-primary:hover { background: #E7E5E0; }
+    .btn-red {
+      background: var(--red);
+      color: #FFFFFF;
+      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.28);
+    }
+    .btn-red:hover { background: #B91C1C; }
+    .btn-dark {
+      background: #141413;
+      color: #FFFFFF;
+    }
+    .btn-dark:hover { background: #262624; }
+    .btn-ghost-dark {
+      background: transparent;
+      color: var(--text-on-dark);
+      border-color: var(--border-dark-strong);
+    }
+    .btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.06); }
+    .btn-ghost-light {
+      background: transparent;
+      color: var(--text-on-light);
+      border-color: var(--border-light-strong);
+    }
+    .btn-ghost-light:hover { background: rgba(20, 20, 19, 0.05); }
+    .btn-sm { padding: 8px 13px; font-size: 12.5px; border-radius: 8px; }
+    .btn-lg { padding: 14px 24px; font-size: 15px; border-radius: 12px; }
+
+    /* Status Pill */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-dark-strong);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted-dark);
+    }
+    .pill-light {
+      border-color: var(--border-light-strong);
+      background: rgba(20, 20, 19, 0.04);
+      color: var(--text-muted-light);
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      animation: pulse 2s infinite;
+    }
+    .pulse-dot.red {
+      background: var(--red);
+      box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+      animation: pulseRed 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+    @keyframes pulseRed {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.75); }
+      70% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      padding: 54px 0 68px;
+      background:
+        radial-gradient(ellipse 75% 50% at 50% -10%, rgba(220, 38, 38, 0.14), transparent 62%),
+        radial-gradient(ellipse 45% 40% at 85% 25%, rgba(47, 107, 255, 0.08), transparent 60%),
+        var(--bg-dark);
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .hero-center {
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      margin: 22px 0 20px;
+      font-size: clamp(38px, 6.2vw, 72px);
+      line-height: 1.02;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #FFFFFF;
+    }
+    .hero h1 .hl-red { color: #F87171; }
+    .hero h1 .hl-dim { color: var(--text-muted-dark); }
+    .hero-sub {
+      max-width: 680px;
+      margin: 0 auto 32px;
+      font-size: clamp(16px, 1.9vw, 19px);
+      line-height: 1.6;
+      color: var(--text-muted-dark);
+    }
+    .hero-sub strong { color: #FFFFFF; font-weight: 600; }
+
+    /* Bustem-style Live Scan Input Bar */
+    .scan-bar-wrap {
+      max-width: 620px;
+      margin: 0 auto 18px;
+    }
+    .scan-bar {
+      display: flex;
+      align-items: stretch;
+      background: #141418;
+      border: 1px solid var(--border-dark-strong);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .scan-bar:focus-within {
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 20px 60px rgba(220, 38, 38, 0.14);
+    }
+    .scan-prefix {
+      display: flex;
+      align-items: center;
+      padding: 0 10px 0 14px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-dim-dark);
+      user-select: none;
+    }
+    .scan-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: #FFFFFF;
+      font-size: 15px;
+      padding: 12px 10px 12px 0;
+    }
+    .scan-input::placeholder { color: #5C5C66; }
+    .scan-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim-dark);
+    }
+    .scan-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .scan-meta .ok { color: var(--green-bright); }
+
+    /* Hero Telemetry Strip */
+    .hero-telemetry {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .tele-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      text-align: left;
+    }
+    .tele-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim-dark);
+      margin-bottom: 6px;
+    }
+    .tele-val {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+    .tele-val.red { color: #F87171; }
+    .tele-val.green { color: var(--green-bright); }
+    .tele-sub {
+      font-size: 12.5px;
+      color: var(--text-muted-dark);
+      margin-top: 4px;
+    }
+
+    /* Section Base */
+    .sec-dark {
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      padding: 104px 0;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .sec-light {
+      background: var(--bg-light);
+      color: var(--text-on-light);
+      padding: 104px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .sec-head {
+      max-width: 760px;
+      margin-bottom: 52px;
+    }
+    .sec-head.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .sec-head h2 {
+      margin: 16px 0 14px;
+      font-size: clamp(30px, 4.4vw, 52px);
+      line-height: 1.06;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+    }
+    .sec-head p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    .sec-dark .sec-head p { color: var(--text-muted-dark); }
+    .sec-light .sec-head p { color: var(--text-muted-light); }
+
+    /* Editorial Visual Showcase Frames */
+    .visual-showcase {
+      margin: 0 0 36px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-dark-strong);
+      background: #0B0C0E;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.38);
+    }
+    .visual-showcase.light-frame {
+      border-color: var(--border-light-strong);
+      background: #F4F2EE;
+      box-shadow: 0 20px 56px rgba(20, 20, 19, 0.08);
+    }
+    .visual-showcase img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .visual-cap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 13px 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted-dark);
+      background: #121216;
+      border-top: 1px solid var(--border-dark);
+    }
+    .visual-showcase.light-frame .visual-cap {
+      background: #FFFFFF;
+      color: var(--text-muted-light);
+      border-top: 1px solid var(--border-light);
+    }
+    .visual-cap .tag-red { color: #F87171; }
+    .visual-cap .tag-green { color: var(--green-bright); }
+    .visual-showcase.light-frame .visual-cap .tag-green { color: var(--green); }
+
+    /* BLEEDING SECTION (Bustem "What copycats actually cost you" adapted) */
+    .bleed-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .bleed-feed-shell {
+      background: #0D0E12;
+      border: 1px solid var(--border-dark-strong);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    }
+    .bleed-feed-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-dark);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted-dark);
+    }
+    .bleed-counter {
+      color: #F87171;
+      font-weight: 700;
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .notif-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .notif-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 3px solid var(--red);
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .notif-item.fresh {
+      background: rgba(220, 38, 38, 0.10);
+      border-color: rgba(220, 38, 38, 0.30);
+    }
+    .notif-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .notif-desc {
+      font-size: 12.5px;
+      color: var(--text-muted-dark);
+      margin-top: 3px;
+    }
+    .notif-loss {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: #F87171;
+      white-space: nowrap;
+      text-align: right;
+    }
+    .notif-time {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 400;
+      color: var(--text-dim-dark);
+      margin-top: 2px;
+    }
+
+    /* Why No Specialist Exists (3 Broken Vendors) */
+    .gap-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .gap-card {
+      background: var(--bg-light-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+    }
+    .gap-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .gap-card h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-on-light);
+    }
+    .badge-broken {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(220, 38, 38, 0.09);
+      color: #B91C1C;
+      border: 1px solid rgba(220, 38, 38, 0.22);
+      white-space: nowrap;
+    }
+    .gap-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-muted-light);
+      line-height: 1.6;
+    }
+    .gap-verdict {
+      background: #141413;
+      color: #F4F2EE;
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .gap-verdict .eyebrow-mono {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--green-bright);
+      margin-bottom: 8px;
+    }
+    .gap-verdict p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: #E5E5E5;
+    }
+    .gap-verdict strong { color: #FFFFFF; }
+
+    /* RELIEF / "WHAT YOU'VE BEEN WAITING FOR" BANNER */
+    .relief-box {
+      background:
+        radial-gradient(ellipse 60% 70% at 15% 15%, rgba(74, 222, 128, 0.11), transparent 60%),
+        radial-gradient(ellipse 50% 60% at 85% 85%, rgba(47, 107, 255, 0.11), transparent 60%),
+        #101014;
+      border: 1px solid var(--border-dark-strong);
+      border-radius: var(--radius-xl);
+      padding: 56px 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .relief-box h2 {
+      margin: 16px 0 18px;
+      font-size: clamp(28px, 3.8vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: #FFFFFF;
+    }
+    .relief-box p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      color: var(--text-muted-dark);
+      line-height: 1.7;
+    }
+    .relief-box p strong { color: #FFFFFF; }
+    .resource-cards {
+      display: grid;
+      gap: 12px;
+    }
+    .res-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .res-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .res-card h4 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .res-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-bright);
+      border: 1px solid var(--green-border);
+    }
+    .res-tag.blue {
+      background: var(--blue-soft);
+      color: #8FB4FF;
+      border-color: rgba(143, 180, 255, 0.3);
+    }
+    .res-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted-dark);
+      line-height: 1.55;
+    }
+
+    /* INTERACTIVE BUSTEM-STYLE COMMAND DASHBOARD */
+    .dash-shell {
+      background: #101014;
+      border: 1px solid var(--border-dark-strong);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+    }
+    .dash-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 20px;
+      background: #16161C;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .dash-dots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted-dark);
+    }
+    .dots-row { display: flex; gap: 6px; }
+    .dots-row i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      display: block;
+    }
+    .dash-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .dash-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted-dark);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dash-tab:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.04); }
+    .dash-tab.active {
+      background: #FFFFFF;
+      color: #09090B;
+      font-weight: 600;
+    }
+    .dash-body {
+      padding: 24px;
+    }
+    .dash-panel { display: none; }
+    .dash-panel.active { display: block; }
+    .dash-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .dash-kpi {
+      background: #16161B;
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .dash-kpi span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-dim-dark);
+      text-transform: uppercase;
+    }
+    .dash-kpi strong {
+      display: block;
+      font-size: 22px;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .dash-kpi strong.green { color: var(--green-bright); }
+    .dash-list {
+      display: grid;
+      gap: 10px;
+    }
+    .dash-row {
+      background: #15151A;
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 0.9fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+    .dash-lead-name {
+      font-weight: 600;
+      font-size: 14.5px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dash-lead-sub {
+      font-size: 12.5px;
+      color: var(--text-muted-dark);
+      margin-top: 3px;
+    }
+    .src-chip {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #D4D4D8;
+    }
+    .dash-meta-col {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted-dark);
+    }
+    .dash-meta-col strong {
+      display: block;
+      color: #FFFFFF;
+      font-size: 13.5px;
+      margin-top: 2px;
+    }
+    .dash-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .status-done {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--green-bright);
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* STEP-BY-STEP DFY METHOD */
+    .steps-grid {
+      display: grid;
+      gap: 18px;
+    }
+    .step-card {
+      background: var(--bg-light-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 30px 32px;
+      display: grid;
+      grid-template-columns: 120px 1fr 270px;
+      gap: 28px;
+      align-items: start;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .step-card:hover {
+      border-color: var(--border-light-strong);
+      box-shadow: 0 12px 36px rgba(20, 20, 19, 0.06);
+    }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim-light);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .step-num strong {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--text-on-light);
+      margin-top: 4px;
+    }
+    .step-day {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: var(--bg-light-subtle);
+      color: var(--text-on-light);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .step-main h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-on-light);
+    }
+    .step-main p {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: var(--text-muted-light);
+      line-height: 1.65;
+    }
+    .step-we-make {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .step-we-make span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      color: var(--text-on-light);
+    }
+    .step-effort {
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .step-effort-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim-light);
+      margin-bottom: 6px;
+    }
+    .step-effort-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    .step-effort p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted-light);
+      line-height: 1.5;
+    }
+
+    /* EXCLUSIVITY & QUALIFICATION */
+    .qual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .qual-card {
+      border-radius: var(--radius-xl);
+      padding: 34px 32px;
+      border: 1px solid var(--border-dark);
+    }
+    .qual-card.yes {
+      background: linear-gradient(180deg, rgba(22, 163, 74, 0.09) 0%, #111115 48%);
+      border-color: var(--green-border);
+    }
+    .qual-card.no {
+      background: linear-gradient(180deg, rgba(220, 38, 38, 0.08) 0%, #111115 48%);
+      border-color: var(--red-border);
+    }
+    .qual-card h3 {
+      margin: 14px 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+    .qual-sub {
+      margin: 0 0 22px;
+      font-size: 14.5px;
+      color: var(--text-muted-dark);
+    }
+    .qual-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+    .qual-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14.5px;
+      color: #E4E4E7;
+      line-height: 1.55;
+    }
+    .q-icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+    .q-icon.yes { background: var(--green-soft); color: var(--green-bright); border: 1px solid var(--green-border); }
+    .q-icon.no { background: var(--red-soft); color: #F87171; border: 1px solid var(--red-border); }
+
+    .level-bar {
+      margin-top: 24px;
+      background: #141418;
+      border: 1px solid var(--border-dark-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .level-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .level-item span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      color: var(--text-dim-dark);
+    }
+    .level-item strong {
+      font-size: 15px;
+      color: #FFFFFF;
+    }
+
+    /* INTERACTIVE ROI LEAK CALCULATOR */
+    .calc-shell {
+      background: var(--bg-light-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: 0 20px 60px rgba(20, 20, 19, 0.06);
+    }
+    .slider-group {
+      margin-bottom: 24px;
+    }
+    .slider-group:last-child { margin-bottom: 0; }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      gap: 12px;
+    }
+    .slider-top label {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-on-light);
+    }
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-on-light);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #141413;
+      height: 6px;
+      cursor: pointer;
+    }
+    .slider-hint {
+      font-size: 12px;
+      color: var(--text-dim-light);
+      margin-top: 5px;
+    }
+    .calc-output {
+      background: #0D0E12;
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .calc-out-row {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .calc-out-row:first-child { padding-top: 0; }
+    .calc-out-row:last-of-type { border-bottom: 0; padding-bottom: 0; }
+    .calc-out-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted-dark);
+    }
+    .calc-out-num {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-top: 4px;
+    }
+    .calc-out-num.red { color: #F87171; }
+    .calc-out-num.green { color: var(--green-bright); }
+    .calc-out-sub {
+      font-size: 12.5px;
+      color: var(--text-dim-dark);
+      margin-top: 3px;
+    }
+
+    /* COMPARISON TABLE */
+    .comp-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-dark-strong);
+      background: #101014;
+    }
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      text-align: left;
+    }
+    .comp-table th, .comp-table td {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-dark);
+      font-size: 14px;
+      vertical-align: top;
+    }
+    .comp-table th {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted-dark);
+      background: #16161C;
+    }
+    .comp-table th.featured, .comp-table td.featured {
+      background: rgba(22, 163, 74, 0.08);
+      color: #FFFFFF;
+      border-left: 1px solid var(--green-border);
+      border-right: 1px solid var(--green-border);
+    }
+    .comp-table th.featured { color: var(--green-bright); }
+    .comp-table tr:last-child td { border-bottom: 0; }
+
+    /* PRICING & GUARANTEE */
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .price-card {
+      background: var(--bg-light-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .price-card.featured {
+      background: #111115;
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 64px rgba(20, 20, 19, 0.18);
+    }
+    .price-tier {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim-light);
+    }
+    .price-card.featured .price-tier { color: var(--green-bright); }
+    .price-card h3 {
+      margin: 10px 0 6px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .price-amount {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin: 14px 0 6px;
+    }
+    .price-cadence {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim-light);
+      margin-bottom: 18px;
+    }
+    .price-card.featured .price-cadence { color: var(--text-muted-dark); }
+    .price-desc {
+      font-size: 14px;
+      color: var(--text-muted-light);
+      margin: 0 0 20px;
+      line-height: 1.55;
+    }
+    .price-card.featured .price-desc { color: var(--text-muted-dark); }
+    .price-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 26px;
+      display: grid;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+    .price-list li {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+    .price-list .ck { color: var(--green); font-weight: 700; }
+    .price-card.featured .price-list .ck { color: var(--green-bright); }
+
+    .guarantee-banner {
+      margin-top: 24px;
+      background: #141413;
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .guarantee-banner h4 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .guarantee-banner p {
+      margin: 0;
+      max-width: 720px;
+      font-size: 14.5px;
+      color: var(--text-muted-dark);
+      line-height: 1.6;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 840px;
+      margin: 0 auto;
+      display: grid;
+      gap: 10px;
+    }
+    .faq-item {
+      background: #121216;
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: #FFFFFF;
+      padding: 20px 22px;
+      font-size: 15.5px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+    }
+    .faq-q span.plus {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--text-muted-dark);
+      transition: transform 0.2s ease;
+    }
+    .faq-item.open .faq-q span.plus { transform: rotate(45deg); color: #FFFFFF; }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+    .faq-a-inner {
+      padding: 0 22px 20px;
+      font-size: 14.5px;
+      color: var(--text-muted-dark);
+      line-height: 1.68;
+    }
+
+    /* APPLICATION SECTION */
+    .apply-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .apply-form-card {
+      background: #121216;
+      border: 1px solid var(--border-dark-strong);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted-dark);
+      margin-bottom: 7px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: #0A0A0D;
+      border: 1px solid var(--border-dark-strong);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #FFFFFF;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+    .field textarea { min-height: 86px; resize: vertical; }
+    .form-success {
+      display: none;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-top: 16px;
+    }
+    .form-success h4 { margin: 0 0 6px; color: var(--green-bright); font-size: 17px; }
+    .form-success p { margin: 0; font-size: 14px; color: #E4E4E7; line-height: 1.55; }
+
+    /* MODAL (Live Leak Scan Result) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 5, 8, 0.82);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 580px;
+      background: #121217;
+      border: 1px solid var(--border-dark-strong);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: 0 30px 100px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-dark);
+      color: #FFFFFF;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .scan-progress {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 16px 0 20px;
+    }
+    .scan-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--red), #F87171);
+      transition: width 0.35s ease;
+    }
+    .scan-findings {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0 22px;
+    }
+    .finding-row {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+    .finding-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .finding-status.risk { background: var(--red-soft); color: #F87171; border: 1px solid var(--red-border); }
+    .finding-status.warn { background: var(--amber-soft); color: #FBBF24; border: 1px solid rgba(251, 191, 36, 0.3); }
+
+    /* FOOTER */
+    footer {
+      background: #060608;
+      padding: 48px 0;
+      border-top: 1px solid var(--border-dark);
+      font-size: 13px;
+      color: var(--text-dim-dark);
+    }
+    .foot-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero-telemetry { grid-template-columns: repeat(2, 1fr); }
+      .bleed-grid, .relief-box, .qual-grid, .calc-shell, .price-grid, .apply-grid {
+        grid-template-columns: 1fr;
+      }
+      .step-card { grid-template-columns: 1fr; gap: 16px; }
+      .dash-kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .dash-row { grid-template-columns: 1fr; gap: 10px; }
+      .dash-actions { justify-content: flex-start; }
+      .relief-box { padding: 34px 24px; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 54px 0 64px; }
+      .sec-dark, .sec-light { padding: 72px 0; }
+      .hero-telemetry { grid-template-columns: 1fr; }
+      .scan-bar { flex-direction: column; gap: 8px; padding: 10px; }
+      .scan-prefix { display: none; }
+      .scan-input { padding: 10px 8px; }
+      .form-row { grid-template-columns: 1fr; }
+      .calc-shell { padding: 22px; }
+      .apply-form-card { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="nav-wrap">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">eL</span>
+        <span>eL Systems</span>
+        <span class="brand-tag">24/7 Ops</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#bleeding">Why You're Bleeding</a>
+        <a href="#command">Live System</a>
+        <a href="#method">How We Build It</a>
+        <a href="#qualify">Who Qualifies</a>
+        <a href="#calculator">Leak Calculator</a>
+        <a href="#engagement">Investment</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="#apply" class="btn btn-primary btn-sm">Request Leak Audit</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-center reveal">
+        <div class="pill">
+          <span class="pulse-dot red"></span>
+          <span>Specialist Revenue Recovery &amp; 24/7 AI Operations · Strictly for Brand Owners</span>
+        </div>
+
+        <h1>
+          Your business is bleeding paid customers.<br>
+          <span class="hl-red">We stop the leak</span> <span class="hl-dim">&amp; run the machine.</span>
+        </h1>
+
+        <p class="hero-sub">
+          You already spend thousands driving inbound leads—yet <strong>60% vanish after hours, stall in WhatsApp/IG DMs, and stay invisible to Meta's algorithm.</strong> We are the dedicated 24/7 Human + AI specialist team you have been waiting for so you can finally scale in peace.
+        </p>
+
+        <!-- Bustem-Style Free Diagnostic Scan Bar -->
+        <div class="scan-bar-wrap">
+          <form class="scan-bar" id="heroScanForm">
+            <span class="scan-prefix">https://</span>
+            <input
+              type="text"
+              class="scan-input"
+              id="brandDomainInput"
+              placeholder="yourbrand.com or @instagram"
+              aria-label="Enter your brand website or Instagram handle"
+              required
+            >
+            <button type="submit" class="btn btn-red">Scan my funnel free &rarr;</button>
+          </form>
+          <div class="scan-meta">
+            <span><b class="ok">&#10003;</b> 100% Done-For-You (Zero software to learn)</span>
+            <span><b class="ok">&#10003;</b> Live in 14 Days</span>
+            <span><b class="ok">&#10003;</b> 24/7 Human Engineers + AI Concierge</span>
+          </div>
+        </div>
+
+        <!-- Telemetry Proof Strip -->
+        <div class="hero-telemetry">
+          <div class="tele-card">
+            <div class="tele-label">Average Industry Leak</div>
+            <div class="tele-val red">42% – 68%</div>
+            <div class="tele-sub">Paid inquiries lost to slow replies &amp; zero follow-up</div>
+          </div>
+          <div class="tele-card">
+            <div class="tele-label">Our Response Speed</div>
+            <div class="tele-val green">&lt; 12 sec</div>
+            <div class="tele-sub">24/7/365 human-toned qualification on WhatsApp &amp; IG</div>
+          </div>
+          <div class="tele-card">
+            <div class="tele-label">Deployment Speed</div>
+            <div class="tele-val">14 Days</div>
+            <div class="tele-sub">Engineered, integrated &amp; launched behind the scenes</div>
+          </div>
+          <div class="tele-card">
+            <div class="tele-label">Owner Workload</div>
+            <div class="tele-val green">Zero</div>
+            <div class="tele-sub">24/7 Human + AI team owns every technical complication</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: WHY YOU ARE BLEEDING & WHY NO SPECIALIST EXISTS -->
+  <section class="sec-light" id="bleeding">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="pill pill-light">The Silent Six-Figure Hemorrhage</span>
+        <h2>Why you are bleeding paying customers—and why no specialist has fixed it.</h2>
+        <p>
+          You don't have a traffic problem. You have a <strong>post-click blind spot</strong>. Every time a high-intent buyer clicks your ad at 8:40 PM, sends a WhatsApp or IG DM, and waits until tomorrow morning, your ad spend literally pays to educate your competitor's next customer.
+        </p>
+      </div>
+
+      <figure class="visual-showcase reveal">
+        <img src="images/01-pain-revenue-leak.jpg" alt="The Post-Click Revenue Leak: 62% of paid leads lost after hours to unanswered WhatsApp chats, dropped follow-ups, and Meta CAPI blind spots" loading="eager">
+        <figcaption class="visual-cap">
+          <span>FIG 01 · DIAGNOSTIC VIEW — WHERE PAID TRAFFIC BLEEDS AFTER HOURS</span>
+          <span class="tag-red">● UNCAPTURED REVENUE LEAK</span>
+        </figcaption>
+      </figure>
+
+      <div class="bleed-grid">
+        <!-- Bustem-Style Live Bleeding Notification Stack -->
+        <div class="bleed-feed-shell reveal">
+          <div class="bleed-feed-top">
+            <span style="display:flex;align-items:center;gap:8px;">
+              <span class="pulse-dot red"></span>
+              LIVE FUNNEL BLEED MONITOR · TYPICAL BRAND ($10K/MO ADS)
+            </span>
+            <span class="bleed-counter" id="liveBleedCounter">-$18,450 / mo leaked</span>
+          </div>
+
+          <div class="notif-stack" id="notifStack">
+            <div class="notif-item fresh">
+              <div>
+                <div class="notif-title">Unanswered WhatsApp Inquiry · After Hours</div>
+                <div class="notif-desc">High-intent buyer asked for pricing at 9:14 PM &rarr; staff replied 13h later. Ghosted.</div>
+              </div>
+              <div class="notif-loss">-$2,400<span class="notif-time">now</span></div>
+            </div>
+            <div class="notif-item">
+              <div>
+                <div class="notif-title">Meta CAPI Signal Blindness</div>
+                <div class="notif-desc">Closed offline deposits never sent back to Meta &rarr; algorithm keeps hunting cheap window shoppers.</div>
+              </div>
+              <div class="notif-loss">-$4,100<span class="notif-time">this week</span></div>
+            </div>
+            <div class="notif-item">
+              <div>
+                <div class="notif-title">Dropped Follow-Up ("I'll think about it")</div>
+                <div class="notif-desc">47 warm leads from the last 14 days never received Day 2, Day 5, or Day 10 check-ins.</div>
+              </div>
+              <div class="notif-loss">-$6,850<span class="notif-time">14d window</span></div>
+            </div>
+            <div class="notif-item">
+              <div>
+                <div class="notif-title">Instagram DM Lost in Requests Folder</div>
+                <div class="notif-desc">Commented "INFO" on Reels ad &rarr; rigid auto-reply broke, no booking link sent.</div>
+              </div>
+              <div class="notif-loss">-$1,900<span class="notif-time">yesterday</span></div>
+            </div>
+            <div class="notif-item">
+              <div>
+                <div class="notif-title">No-Show Consultation · Zero Reminder Loop</div>
+                <div class="notif-desc">Slot booked 4 days ago, no pre-call confirmation or deposit capture triggered.</div>
+              </div>
+              <div class="notif-loss">-$3,200<span class="notif-time">2d ago</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why No Specialist Exists -->
+        <div class="gap-cards reveal">
+          <div class="gap-card">
+            <div class="gap-card-head">
+              <h3>1. Ad Agencies stop at the click.</h3>
+              <span class="badge-broken">Not Their Job</span>
+            </div>
+            <p>
+              Media buyers send you spreadsheets showing "cheap cost per lead," then vanish the moment leads land in your WhatsApp or CRM. They cannot engineer AI agents, databases, or server-side deposit attribution.
+            </p>
+          </div>
+
+          <div class="gap-card">
+            <div class="gap-card-head">
+              <h3>2. Chatbot SaaS dumps software on your lap.</h3>
+              <span class="badge-broken">Robotic &amp; DIY</span>
+            </div>
+            <p>
+              Generic bot tools force you or your staff to build clunky "Press 1 for Price" menus that repel affluent buyers—and they know nothing about conversion psychology, Meta CAPI deduplication, or closing.
+            </p>
+          </div>
+
+          <div class="gap-card">
+            <div class="gap-card-head">
+              <h3>3. Human front-desk staff cannot scale 24/7.</h3>
+              <span class="badge-broken">$3.5k–$4.5k/mo Each</span>
+            </div>
+            <p>
+              Great staff still sleep at 6 PM, take weekends off, get overwhelmed during rush hours, forget to follow up cold leads, and resign right after you finish training them.
+            </p>
+          </div>
+
+          <div class="gap-verdict">
+            <div class="eyebrow-mono">The Missing Specialist</div>
+            <p>
+              <strong>Nobody owned the entire bridge between Ad Spend &rarr; 12-Second Human-Grade Conversation &rarr; Paid Deposit &rarr; Meta CAPI Feedback Loop.</strong> That exact gap is the only thing we specialize in.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: WE ARE WHAT YOU'VE BEEN WAITING FOR (RELIEF & 24/7 HUMAN + AI) -->
+  <section class="sec-dark">
+    <div class="container">
+      <div class="relief-box reveal">
+        <div>
+          <div class="pill">
+            <span class="pulse-dot"></span>
+            <span>Built for Peace of Mind &amp; Operational Sovereignty</span>
+          </div>
+          <h2>We are what you've been waiting for—so you can finally run your business at ease.</h2>
+          <p>
+            You did not build a successful company to spend your evenings chasing broken integrations, lecturing agencies, or worrying about leads slipping through the cracks while you are with your family or closing major deals.
+          </p>
+          <p>
+            <strong>We take every technical and follow-up complication completely off your shoulders.</strong> You stay the visionary owner. Behind the scenes, our <strong>24/7 Human + AI resource</strong> captures every inquiry, qualifies every buyer, books your calendar, syncs real revenue back to your ad accounts, and keeps the entire engine running—day and night.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;">
+            <a href="#apply" class="btn btn-primary btn-lg">Apply for Private Onboarding</a>
+            <a href="#method" class="btn btn-ghost-dark btn-lg">See Our 14-Day Protocol</a>
+          </div>
+        </div>
+
+        <div class="resource-cards">
+          <div class="res-card">
+            <div class="res-card-top">
+              <h4>24/7 Autonomous AI Concierge</h4>
+              <span class="res-tag">Always On</span>
+            </div>
+            <p>Replies in under 12 seconds on Official WhatsApp Cloud API &amp; Instagram DM in natural English, Malay, or Mandarin—zero robotic menus, trained strictly on your brand voice and pricing.</p>
+          </div>
+          <div class="res-card">
+            <div class="res-card-top">
+              <h4>24/7 Dedicated Human Operators</h4>
+              <span class="res-tag blue">Real Engineers</span>
+            </div>
+            <p>AI alone drifts and breaks. Real senior engineers and conversion specialists monitor edge cases, calibrate scripts weekly, oversee sensitive VIP handoffs, and fix API shifts before you ever notice.</p>
+          </div>
+          <div class="res-card">
+            <div class="res-card-top">
+              <h4>Full-Stack Attribution &amp; Meta CAPI</h4>
+              <span class="res-tag">Closed-Loop ROI</span>
+            </div>
+            <p>Every confirmed booking and paid deposit automatically sends verified server-side signals back to Meta Ads—slashing wasted ad spend and training the algorithm to find buyers like your best clients.</p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="visual-showcase reveal" style="margin-top:32px; margin-bottom:0;">
+        <img src="images/03-solution-247-closed-loop.jpg" alt="24/7 Human + AI Closed-Loop Revenue System: WhatsApp and IG DM into AI Concierge + Human Ops, Booked Deposit, and verified Meta CAPI Signal" loading="eager">
+        <figcaption class="visual-cap">
+          <span>FIG 02 · THE SOLUTION — SEALED 24/7 HUMAN + AI CLOSED-LOOP ARCHITECTURE</span>
+          <span class="tag-green">● 8.4 SEC REPLY · 98.6% CAPI MATCH</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SECTION 3: INTERACTIVE BUSTEM-STYLE LIVE COMMAND PREVIEW -->
+  <section class="sec-dark" id="command" style="padding-top: 20px;">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="pill">Interactive Live Preview</span>
+        <h2>One quiet command center. Zero chaos.</h2>
+        <p>
+          Test how our hybrid AI + Human engine intercepts bleeding inquiries, recovers silent buyers, and fires verified conversion events back to your ad accounts—automatically or with one click.
+        </p>
+      </div>
+
+      <div class="dash-shell reveal">
+        <div class="dash-topbar">
+          <div class="dash-dots">
+            <div class="dots-row"><i></i><i></i><i></i></div>
+            <span>eL Command v2.4 · Client Instance: Apex Aesthetic &amp; Dental SG</span>
+          </div>
+          <div class="dash-tabs" role="tablist">
+            <button class="dash-tab active" data-tab="queue" role="tab">Recovery Queue (3)</button>
+            <button class="dash-tab" data-tab="capi" role="tab">Meta CAPI Sync</button>
+            <button class="dash-tab" data-tab="ops" role="tab">24/7 Human + AI Log</button>
+          </div>
+        </div>
+
+        <div class="dash-body">
+          <div class="dash-kpi-row">
+            <div class="dash-kpi">
+              <span>Recovered This Month</span>
+              <strong class="green" id="kpiRecovered">$46,800</strong>
+            </div>
+            <div class="dash-kpi">
+              <span>Median Reply Time</span>
+              <strong>8.4 sec</strong>
+            </div>
+            <div class="dash-kpi">
+              <span>CAPI Events Matched</span>
+              <strong id="kpiCapi">98.6%</strong>
+            </div>
+            <div class="dash-kpi">
+              <span>Owner Time Spent</span>
+              <strong class="green">0 hrs/wk</strong>
+            </div>
+          </div>
+
+          <!-- TAB 1: RECOVERY QUEUE -->
+          <div class="dash-panel active" id="tab-queue">
+            <div class="dash-list">
+              <div class="dash-row" data-val="4200">
+                <div>
+                  <div class="dash-lead-name">
+                    Rachel T. <span class="src-chip">WhatsApp · Meta CTWA Ad #04</span>
+                  </div>
+                  <div class="dash-lead-sub">Inquired at 10:42 PM about Invisalign Full Package &rarr; AI qualified budget &amp; sent consultation slots.</div>
+                </div>
+                <div class="dash-meta-col">Est. Case Value<strong>$4,200</strong></div>
+                <div class="dash-meta-col">AI Status<strong style="color:#FBBF24;">Awaiting Deposit</strong></div>
+                <div class="dash-actions">
+                  <button class="btn btn-primary btn-sm recover-btn">Confirm &amp; Fire CAPI</button>
+                </div>
+              </div>
+
+              <div class="dash-row" data-val="8500">
+                <div>
+                  <div class="dash-lead-name">
+                    Marcus Lim <span class="src-chip">IG DM · Reels Campaign</span>
+                  </div>
+                  <div class="dash-lead-sub">Silent for 9 days after quote &rarr; Automated Day-9 Reactivation brought him back asking for Thursday 3 PM.</div>
+                </div>
+                <div class="dash-meta-col">Est. Case Value<strong>$8,500</strong></div>
+                <div class="dash-meta-col">AI Status<strong style="color:var(--green-bright);">Ready to Book</strong></div>
+                <div class="dash-actions">
+                  <button class="btn btn-primary btn-sm recover-btn">Lock Slot &amp; Sync</button>
+                </div>
+              </div>
+
+              <div class="dash-row" data-val="3100">
+                <div>
+                  <div class="dash-lead-name">
+                    Dr. Nadia K. <span class="src-chip">Web Form &rarr; WhatsApp</span>
+                  </div>
+                  <div class="dash-lead-sub">VIP inquiry flagged complex medical question &rarr; Seamlessly escalated to Human Specialist on duty in 45s.</div>
+                </div>
+                <div class="dash-meta-col">Est. Case Value<strong>$3,100</strong></div>
+                <div class="dash-meta-col">Ops Status<strong style="color:#8FB4FF;">Human Assisted</strong></div>
+                <div class="dash-actions">
+                  <button class="btn btn-primary btn-sm recover-btn">Mark Booked</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: META CAPI -->
+          <div class="dash-panel" id="tab-capi">
+            <div class="dash-list">
+              <div class="dash-row">
+                <div>
+                  <div class="dash-lead-name">Event: Purchase (Deposit Verified) <span class="src-chip">Deduplicated · fbc matched</span></div>
+                  <div class="dash-lead-sub">Campaign: SG_Aesthetic_Veneers_HighTicket &rarr; Matched to WhatsApp thread #WA-8821.</div>
+                </div>
+                <div class="dash-meta-col">Reported Value<strong>$3,800 SGD</strong></div>
+                <div class="dash-meta-col">Event Match Quality<strong>9.4 / 10</strong></div>
+                <div class="dash-actions"><span class="status-done">&#10003; Synced to Meta</span></div>
+              </div>
+              <div class="dash-row">
+                <div>
+                  <div class="dash-lead-name">Event: Schedule (Consultation Confirmed) <span class="src-chip">Server-Side CAPI</span></div>
+                  <div class="dash-lead-sub">Campaign: KL_Renovation_Luxury_Search &rarr; Calendar slot confirmed + reminder armed.</div>
+                </div>
+                <div class="dash-meta-col">Est. Pipeline<strong>$48,000</strong></div>
+                <div class="dash-meta-col">Ad CPA Shift<strong style="color:var(--green-bright);">-34% in 21d</strong></div>
+                <div class="dash-actions"><span class="status-done">&#10003; Synced to Meta</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: 24/7 OPS LOG -->
+          <div class="dash-panel" id="tab-ops">
+            <div class="dash-list">
+              <div class="dash-row">
+                <div>
+                  <div class="dash-lead-name">02:14 AM · Automated AI Interception <span class="src-chip">AI Engine</span></div>
+                  <div class="dash-lead-sub">Handled 4 midnight WhatsApp leads in 7s average; booked 2 paid consultations before your staff woke up.</div>
+                </div>
+                <div class="dash-meta-col">Interventions<strong>4 / 4 Resolved</strong></div>
+                <div class="dash-meta-col">Owner Disturbed<strong>No</strong></div>
+                <div class="dash-actions"><span class="status-done">Autonomous</span></div>
+              </div>
+              <div class="dash-row">
+                <div>
+                  <div class="dash-lead-name">11:05 AM · Senior Operator Calibration <span class="src-chip">Human Specialist</span></div>
+                  <div class="dash-lead-sub">Reviewed 38 transcripts, tightened objection handling on "pricing comparison," boosted booking rate +6.2%.</div>
+                </div>
+                <div class="dash-meta-col">Engineer<strong>eL Ops Team</strong></div>
+                <div class="dash-meta-col">Uptime<strong>99.98%</strong></div>
+                <div class="dash-actions"><span class="status-done">Verified Live</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: DONE-FOR-YOU STEP-BY-STEP ("WE MADE IT FOR YOU") -->
+  <section class="sec-light" id="method">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="pill pill-light">The 14-Day Done-For-You Protocol</span>
+        <h2>We build everything for you. Step by step. Zero tech headaches.</h2>
+        <p>
+          You do not watch tutorials. You do not configure webhooks. You give us one 30-minute briefing—then we architect, write, code, integrate, and launch the entire revenue recovery engine for your brand.
+        </p>
+      </div>
+
+      <figure class="visual-showcase light-frame reveal">
+        <img src="images/02-process-14day-protocol.jpg" alt="The 14-Day Done-For-You Protocol: Days 1-3 Leak Audit, Days 4-8 We Build It, Days 9-11 CAPI Wiring, Days 12-14 Live Launch" loading="eager">
+        <figcaption class="visual-cap">
+          <span>FIG 03 · IMPLEMENTATION BLUEPRINT — FROM AUDIT TO LIVE RECOVERY IN 14 DAYS</span>
+          <span class="tag-green">● 100% DONE-FOR-YOU DELIVERY</span>
+        </figcaption>
+      </figure>
+
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <div class="step-num">
+            Phase <strong>01</strong>
+            <span class="step-day">Days 1 – 3</span>
+          </div>
+          <div class="step-main">
+            <h3>Forensic Revenue Leak Audit</h3>
+            <p>
+              We inspect your live ad funnels, recent WhatsApp/IG conversations, follow-up gaps, and Meta Pixel/CAPI setup. We show you—down to the dollar—exactly where high-value buyers are dropping off.
+            </p>
+            <div class="step-we-make">
+              <span>Response Latency Map</span>
+              <span>CAPI Signal Audit</span>
+              <span>Lost-Lead Valuation</span>
+            </div>
+          </div>
+          <div class="step-effort">
+            <div class="step-effort-label">Your Effort Required</div>
+            <div class="step-effort-val">30-Minute Kickoff Call</div>
+            <p>Answer a few questions about your offers &amp; grant read access. We handle the rest.</p>
+          </div>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-num">
+            Phase <strong>02</strong>
+            <span class="step-day">Days 4 – 8</span>
+          </div>
+          <div class="step-main">
+            <h3>We Engineer Your Custom AI + Human Infrastructure</h3>
+            <p>
+              We write and build your bespoke AI Concierge trained on your brand's exact tone, pricing boundaries, and sales psychology—wired into Official WhatsApp Cloud API, Instagram DM, your booking calendar, and a clean executive attribution dashboard.
+            </p>
+            <div class="step-we-make">
+              <span>Official WA Cloud API</span>
+              <span>IG DM AI Setter</span>
+              <span>Custom Brand Brain</span>
+              <span>Human Escalation Rules</span>
+            </div>
+          </div>
+          <div class="step-effort">
+            <div class="step-effort-label">Your Effort Required</div>
+            <div class="step-effort-val">Zero Coding · 10-Min Review</div>
+            <p>Test-chat your brand-new AI Concierge on your own phone and approve the tone.</p>
+          </div>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-num">
+            Phase <strong>03</strong>
+            <span class="step-day">Days 9 – 11</span>
+          </div>
+          <div class="step-main">
+            <h3>Server-Side Meta CAPI &amp; Attribution Wiring</h3>
+            <p>
+              The unfair advantage 95% of agencies cannot build: we connect your bookings and paid deposits directly back to Meta Conversions API with strict deduplication—so your ad spend stops chasing freebie seekers and locks onto affluent buyers.
+            </p>
+            <div class="step-we-make">
+              <span>Server-Side CAPI</span>
+              <span>CTWA Attribution</span>
+              <span>Offline Deposit Sync</span>
+              <span>Owner ROI Dashboard</span>
+            </div>
+          </div>
+          <div class="step-effort">
+            <div class="step-effort-label">Your Effort Required</div>
+            <div class="step-effort-val">Zero</div>
+            <p>Our engineers test every pixel, webhook, and deduplication ID end-to-end.</p>
+          </div>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-num">
+            Phase <strong>04</strong>
+            <span class="step-day">Days 12 – 14</span>
+          </div>
+          <div class="step-main">
+            <h3>Dead-Lead Reactivation &amp; Full Go-Live</h3>
+            <p>
+              Before you spend an extra cent on ads, we run a polite, high-status reactivation sequence across your last 90 days of unclosed WhatsApp/IG inquiries—often generating immediate bookings that pay for our setup within weeks.
+            </p>
+            <div class="step-we-make">
+              <span>90-Day Lead Wake-Up</span>
+              <span>Day 1/3/7/14 Follow-Ups</span>
+              <span>No-Show Protection</span>
+            </div>
+          </div>
+          <div class="step-effort">
+            <div class="step-effort-label">Your Effort Required</div>
+            <div class="step-effort-val">Show Up to Qualified Calls</div>
+            <p>Your sales team or clinic simply receives pre-qualified, confirmed bookings.</p>
+          </div>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-num">
+            Phase <strong>05</strong>
+            <span class="step-day">Ongoing 24/7</span>
+          </div>
+          <div class="step-main">
+            <h3>24/7 Hybrid Human + AI Command &amp; Calibration</h3>
+            <p>
+              AI systems decay if left unattended. Our human engineers and AI monitors run 24/7—refining scripts from real buyer objections, maintaining API uptime, protecting compliance, and delivering a crisp weekly profit summary straight to you.
+            </p>
+            <div class="step-we-make">
+              <span>24/7 Uptime Watch</span>
+              <span>Weekly Prompt Tuning</span>
+              <span>Direct Senior Access</span>
+              <span>Weekly Revenue Brief</span>
+            </div>
+          </div>
+          <div class="step-effort">
+            <div class="step-effort-label">Your Effort Required</div>
+            <div class="step-effort-val">Complete Relief</div>
+            <p>You focus on leading your brand. We carry the entire operational load behind the scenes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: STRICT QUALIFICATION ("ONLY FOR BRAND OWNERS AT THIS LEVEL") -->
+  <section class="sec-dark" id="qualify">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="pill">Strict Partner Qualification</span>
+        <h2>Built exclusively for established brand owners. Not for everyone.</h2>
+        <p>
+          Just like elite brand-protection specialists only work with companies that already have real revenue worth defending, we only partner with owners operating at a level where fixing the leak creates massive, immediate ROI.
+        </p>
+      </div>
+
+      <div class="qual-grid reveal">
+        <div class="qual-card yes">
+          <span class="pill" style="border-color:var(--green-border);color:var(--green-bright);">Who We Serve</span>
+          <h3>You qualify if you operate at this level:</h3>
+          <p class="qual-sub">You already built demand—now you want airtight infrastructure and peace of mind.</p>
+          <ul class="qual-list">
+            <li><span class="q-icon yes">&#10003;</span><span><strong>Established Brand Owner, Clinic Director, or Founder</strong> generating <strong>$30,000 – $500,000+/month</strong> (S$40k+ / RM 100k+ / Rp 500jt+ monthly revenue).</span></li>
+            <li><span class="q-icon yes">&#10003;</span><span><strong>Active Paid Traffic or High Inbound Volume:</strong> Spending $3,000+/month on Meta/IG/TikTok Ads, or fielding 150+ inbound WhatsApp/IG inquiries every month.</span></li>
+            <li><span class="q-icon yes">&#10003;</span><span><strong>High Client Value:</strong> Aesthetic &amp; Cosmetic Dental Clinics, Med Spas, Interior Design &amp; Renovation Firms, Luxury/Premium D2C Brands, or High-Ticket Consultancies ($1,000–$50,000+ per client).</span></li>
+            <li><span class="q-icon yes">&#10003;</span><span><strong>You Value Speed &amp; Relief Over DIY:</strong> You want specialists who take ownership end-to-end so you can stop firefighting operations.</span></li>
+          </ul>
+        </div>
+
+        <div class="qual-card no">
+          <span class="pill" style="border-color:var(--red-border);color:#F87171;">Not A Fit</span>
+          <h3>Please do NOT apply if:</h3>
+          <p class="qual-sub">We protect our bandwidth so active partners receive 24/7 senior attention.</p>
+          <ul class="qual-list">
+            <li><span class="q-icon no">&times;</span><span><strong>Pre-Revenue or Idea Stage:</strong> You haven't validated your product/service or don't have steady customer inquiries yet.</span></li>
+            <li><span class="q-icon no">&times;</span><span><strong>Shopping for $49/mo Software:</strong> You want a cheap self-serve chatbot template to tinker with on weekends.</span></li>
+            <li><span class="q-icon no">&times;</span><span><strong>Low-Margin Commodity Dropshipping:</strong> Your margins are too thin to justify custom infrastructure and dedicated 24/7 engineering support.</span></li>
+            <li><span class="q-icon no">&times;</span><span><strong>Committee Slow-Walkers:</strong> You need 6 months of bureaucracy before approving a 14-day revenue fix.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="level-bar reveal">
+        <div class="level-items">
+          <div class="level-item">
+            <span>Minimum Monthly Revenue</span>
+            <strong>$30,000+ / mo</strong>
+          </div>
+          <div class="level-item">
+            <span>Primary Markets Served</span>
+            <strong>Singapore · Malaysia · US · Global</strong>
+          </div>
+          <div class="level-item">
+            <span>Monthly Onboarding Cap</span>
+            <strong style="color:var(--green-bright);">Max 4 Brand Owners / Month</strong>
+          </div>
+        </div>
+        <a href="#apply" class="btn btn-primary">Check Availability &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: INTERACTIVE REVENUE LEAK CALCULATOR -->
+  <section class="sec-light" id="calculator">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="pill pill-light">The Hard Math</span>
+        <h2>See what slow replies &amp; blind ads are costing your brand every month.</h2>
+        <p>Adjust the sliders to match your real numbers. Even recovering a conservative 15% of leaked inquiries turns this into the fastest-payback infrastructure in your business.</p>
+      </div>
+
+      <div class="calc-shell reveal">
+        <div>
+          <div class="slider-group">
+            <div class="slider-top">
+              <label for="slLeads">Monthly Inbound Leads (WhatsApp / IG / Web)</label>
+              <span class="slider-val" id="valLeads">300 leads</span>
+            </div>
+            <input type="range" id="slLeads" min="50" max="2000" step="25" value="300">
+            <div class="slider-hint">All inquiries arriving from Meta Ads, Instagram, Google, or referrals.</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <label for="slDeal">Average Customer / Patient / Project Value ($)</label>
+              <span class="slider-val" id="valDeal">$2,000</span>
+            </div>
+            <input type="range" id="slDeal" min="300" max="25000" step="100" value="2000">
+            <div class="slider-hint">LTV or average ticket per closed customer, treatment, or contract.</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <label for="slDrop">Leads Currently Going Cold / Unclosed (%)</label>
+              <span class="slider-val" id="valDrop">75%</span>
+            </div>
+            <input type="range" id="slDrop" min="30" max="95" step="5" value="75">
+            <div class="slider-hint">Most clinics &amp; brands close 10–25% and leave 75–90% sitting untouched in chat logs.</div>
+          </div>
+        </div>
+
+        <div class="calc-output">
+          <div class="calc-out-row">
+            <div class="calc-out-label">Unclosed Monthly Pipeline Sitting in Your Inbox</div>
+            <div class="calc-out-num red" id="outPipeline">$450,000</div>
+            <div class="calc-out-sub" id="outUnclosedCount">225 warm inquiries/mo stalling without 24/7 recovery</div>
+          </div>
+          <div class="calc-out-row">
+            <div class="calc-out-label">Conservative Recovery (+10% Saved Deals / Mo)</div>
+            <div class="calc-out-num green" id="outRecover">+$45,000 / mo</div>
+            <div class="calc-out-sub" id="outAnnual">+$540,000 annualized revenue recovered without raising ad spend</div>
+          </div>
+          <div class="calc-out-row">
+            <div class="calc-out-label">Estimated Payback Window</div>
+            <div class="calc-out-num" id="outPayback" style="font-size:24px;">&lt; 10 Days</div>
+            <div class="calc-out-sub">Typically 2–3 recovered clients cover the entire 14-day Done-For-You build.</div>
+          </div>
+          <div style="margin-top:20px;">
+            <a href="#apply" class="btn btn-primary" style="width:100%;">Claim Your 72-Hour Leak Audit &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: COMPARISON TABLE -->
+  <section class="sec-dark">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="pill">Why Specialists Win</span>
+        <h2>DIY tools give you more work. Agencies give you vanity clicks. We give you closed revenue.</h2>
+      </div>
+
+      <div class="comp-wrap reveal">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Traditional Ad Agency</th>
+              <th>DIY Chatbot Software</th>
+              <th class="featured">eL Systems (24/7 Human + AI)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>12-Second 24/7 Inquiry Response</strong></td>
+              <td>No — dumps leads into a spreadsheet</td>
+              <td>Robotic button menus buyers ignore</td>
+              <td class="featured"><strong>Human-toned AI Concierge</strong> tailored to your exact brand voice</td>
+            </tr>
+            <tr>
+              <td><strong>Server-Side Meta CAPI + Deposit Sync</strong></td>
+              <td>Rarely configured properly; pixel blind to WA</td>
+              <td>Not supported</td>
+              <td class="featured"><strong>Full CAPI feedback loop</strong> training Meta on real paying buyers</td>
+            </tr>
+            <tr>
+              <td><strong>Who Builds &amp; Maintains It?</strong></td>
+              <td>Junior account manager</td>
+              <td>You or your busy staff</td>
+              <td class="featured"><strong>100% Done-For-You</strong> by senior engineers + 24/7 human operators</td>
+            </tr>
+            <tr>
+              <td><strong>90-Day Dead-Lead Reactivation</strong></td>
+              <td>Never</td>
+              <td>Manual campaign setup required</td>
+              <td class="featured"><strong>Included in Week 2</strong> to create fast upfront cashflow</td>
+            </tr>
+            <tr>
+              <td><strong>Compliance &amp; Account Safety</strong></td>
+              <td>Ad account only</td>
+              <td>Often relies on risky scripts</td>
+              <td class="featured"><strong>Official Meta Cloud API</strong> + isolated PDPA-safe client database</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: INVESTMENT & IRONCLAD GUARANTEE -->
+  <section class="sec-light" id="engagement">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="pill pill-light">Transparent High-Ticket Structure</span>
+        <h2>Start with proof, or deploy the complete machine in 14 days.</h2>
+        <p>Clear fixed-scope partnerships built around measurable financial return—never vague hourly billing or locked-in bloat.</p>
+      </div>
+
+      <div class="price-grid reveal">
+        <!-- Tier 1 -->
+        <div class="price-card">
+          <div>
+            <div class="price-tier">Step 01 · Diagnostic Entry</div>
+            <h3>72-Hour Revenue Leak Audit</h3>
+            <div class="price-amount">$500</div>
+            <div class="price-cadence">One-time (or S$500 / RM 1,500) · 100% credited to setup</div>
+            <p class="price-desc">Want hard evidence on your own funnel before committing? We inspect your live leak and hand you the exact numbers in 72 hours.</p>
+            <ul class="price-list">
+              <li><span class="ck">&#10003;</span><span>Secret-shopper test of your WhatsApp &amp; IG response speed</span></li>
+              <li><span class="ck">&#10003;</span><span>Deep audit of your last 30 unclosed buyer conversations</span></li>
+              <li><span class="ck">&#10003;</span><span>Meta Pixel &amp; CAPI blind-spot diagnosis</span></li>
+              <li><span class="ck">&#10003;</span><span>Custom 14-day recovery blueprint &amp; ROI projection</span></li>
+            </ul>
+          </div>
+          <a href="#apply" class="btn btn-ghost-light" style="width:100%;">Book 72-Hour Audit</a>
+        </div>
+
+        <!-- Tier 2 (Featured) -->
+        <div class="price-card featured">
+          <div>
+            <div class="price-tier">Most Popular · Complete DFY Build</div>
+            <h3>14-Day Revenue Recovery Engine</h3>
+            <div class="price-amount">$4,500 – $8,000</div>
+            <div class="price-cadence">One-time installation (S$4.5k–S$8k / RM 10k–18k by scope)</div>
+            <p class="price-desc">We design, code, integrate, and launch your entire 24/7 AI Concierge + Follow-Up + Meta CAPI machine from scratch.</p>
+            <ul class="price-list">
+              <li><span class="ck">&#10003;</span><span>Official WhatsApp Cloud API + Instagram DM AI Concierge</span></li>
+              <li><span class="ck">&#10003;</span><span>Human-toned sales &amp; qualification brain (EN / MY / CN)</span></li>
+              <li><span class="ck">&#10003;</span><span>Automated Day 1–14 follow-ups &amp; 90-day dead-lead wake-up</span></li>
+              <li><span class="ck">&#10003;</span><span>Server-Side Meta CAPI &amp; offline deposit conversion sync</span></li>
+              <li><span class="ck">&#10003;</span><span>Live Owner Attribution Dashboard + seamless staff handoff</span></li>
+            </ul>
+          </div>
+          <a href="#apply" class="btn btn-primary" style="width:100%;">Apply for 14-Day Build &rarr;</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="price-card">
+          <div>
+            <div class="price-tier">Ongoing Peace of Mind</div>
+            <h3>24/7 Human + AI Command Care</h3>
+            <div class="price-amount">$1,500 – $2,500</div>
+            <div class="price-cadence">Per month (S$1.5k–S$2.5k / RM 2.5k–4.5k) · Cancel anytime</div>
+            <p class="price-desc">Less than half the cost of a single local staff member—giving you an entire 24/7 AI + human engineering desk watching your revenue.</p>
+            <ul class="price-list">
+              <li><span class="ck">&#10003;</span><span>24/7 uptime monitoring &amp; instant API break-fix protection</span></li>
+              <li><span class="ck">&#10003;</span><span>Weekly human transcript review &amp; conversion tuning</span></li>
+              <li><span class="ck">&#10003;</span><span>Continuous Meta CAPI match-quality optimization</span></li>
+              <li><span class="ck">&#10003;</span><span>Private Slack/WhatsApp channel directly with senior ops</span></li>
+            </ul>
+          </div>
+          <a href="#apply" class="btn btn-dark" style="width:100%;">Inquire on Call</a>
+        </div>
+      </div>
+
+      <!-- Hormozi Risk Reversal -->
+      <div class="guarantee-banner reveal">
+        <div>
+          <span class="mono" style="font-size:11px;color:var(--green-bright);text-transform:uppercase;letter-spacing:0.08em;">Performance-Backed Risk Reversal</span>
+          <h4>The 30-Day Verified Recovery Guarantee</h4>
+          <p>
+            If your installed system does not recover and confirm at least <strong>5 qualified high-ticket consultations or buyer opportunities</strong> from your inbound &amp; dormant leads within your first 30 days live, our Human + AI team continues operating and optimizing Month 2 <strong>100% free of charge</strong> until it does.
+          </p>
+        </div>
+        <a href="#apply" class="btn btn-primary btn-lg">Lock Your Spot</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9: EXECUTIVE FAQ -->
+  <section class="sec-dark" id="faq">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="pill">Straight Answers</span>
+        <h2>Questions established owners ask before partnering.</h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item open">
+          <button class="faq-q" type="button">
+            <span>Will our customers feel like they are talking to a clunky robot?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a" style="max-height:260px;">
+            <div class="faq-a-inner">
+              Never. We do not use generic "Press 1 for Services" trees. Our AI Concierge is custom-engineered around your brand's real consultation style—warm, concise, unhurried, and trained on your exact objections and pricing ranges. Whenever a buyer asks something medically sensitive, custom, or VIP-level, our system hands the thread seamlessly to your human team (or our 24/7 operators) with a 2-line summary.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>Is our WhatsApp Business number safe from Meta bans?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Yes. Unlike cheap agencies that run risky unofficial scripts on your primary number, every B2B client installation runs on Meta's <strong>Official WhatsApp Business Cloud API</strong> and official Instagram Graph API permissions, with clean opt-out handling and isolated PDPA-compliant database storage.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>We already have an ad agency or CRM. Do we have to fire them?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Not at all—in fact, we make your existing ad agency look 2x better. We plug directly into your current ads, calendar, and CRM so the leads they generate actually convert, and we feed verified server-side CAPI events back into their ad account so their campaigns optimize faster.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>How much time will this take from me as the brand owner?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Roughly 45 minutes total across the entire 14-day build: one 30-minute kickoff briefing and one 15-minute approval review before launch. You never have to log into workflow builders, write prompts, or debug APIs. Our whole reason for existing is to remove operational friction from your plate.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>Which countries and timezones do your 24/7 Human + AI resources cover?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Our senior engineering hub operates seamlessly across <strong>Singapore (SGT), Malaysia (MYT), Australia, UK, and US timezones</strong>—with AI running 24/7/365 and human operators monitoring uptime, edge cases, and weekly optimization cycles around the clock.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 10: PRIVATE APPLICATION / FINAL CTA -->
+  <section class="sec-dark" id="apply" style="background:#060608; border-top:1px solid var(--border-dark);">
+    <div class="container">
+      <div class="apply-grid">
+        <div class="reveal">
+          <div class="pill">
+            <span class="pulse-dot"></span>
+            <span>4 Partner Slots / Month · Private Review</span>
+          </div>
+          <h2 style="margin:18px 0 14px; font-size:clamp(30px,4.2vw,48px); line-height:1.06; letter-spacing:-0.035em;">
+            Stop funding your competitors with your leaked leads.
+          </h2>
+          <p style="font-size:16.5px; color:var(--text-muted-dark); line-height:1.68; margin:0 0 26px;">
+            Submit your brand details below. Within 24 hours, a senior specialist—not a junior sales rep—will inspect your current inquiry flow and send you a private breakdown of what is leaking and whether we can install your 14-day recovery engine this month.
+          </p>
+
+          <div class="resource-cards">
+            <div class="res-card">
+              <div class="res-card-top">
+                <h4>Step 1 · Private Funnel Review</h4>
+                <span class="res-tag">Within 24 Hours</span>
+              </div>
+              <p>We test your real inquiry speed and inspect your public ad/tracking setup before we ever get on a call.</p>
+            </div>
+            <div class="res-card">
+              <div class="res-card-top">
+                <h4>Step 2 · 15-Minute Executive Fit Call</h4>
+                <span class="res-tag blue">Zero Pressure</span>
+              </div>
+              <p>We show you the exact math on your current leak. If the ROI isn't obvious on day one, we tell you honestly and part as friends.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="apply-form-card reveal">
+          <form id="applyForm">
+            <div class="form-row">
+              <div class="field">
+                <label for="fName">Your Name &amp; Role *</label>
+                <input type="text" id="fName" placeholder="e.g. Dr. Jason Tan · Founder" required>
+              </div>
+              <div class="field">
+                <label for="fBrand">Brand / Clinic Website or IG *</label>
+                <input type="text" id="fBrand" placeholder="e.g. apexclinic.sg or @apexclinic" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="fContact">Direct WhatsApp or Work Email *</label>
+                <input type="text" id="fContact" placeholder="e.g. +65 9123 4567 / jason@..." required>
+              </div>
+              <div class="field">
+                <label for="fMarket">Primary Market *</label>
+                <select id="fMarket" required>
+                  <option value="Singapore">Singapore (SG)</option>
+                  <option value="Malaysia">Malaysia (MY)</option>
+                  <option value="United States">United States (US)</option>
+                  <option value="Indonesia (Enterprise)">Indonesia (Enterprise / Clinic)</option>
+                  <option value="Other Global">UK / Australia / UAE / Global</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="fRev">Monthly Brand Revenue *</label>
+                <select id="fRev" required>
+                  <option value="$30k - $100k / mo">$30,000 – $100,000 / month</option>
+                  <option value="$100k - $300k / mo">$100,000 – $300,000 / month</option>
+                  <option value="$300k+ / mo">$300,000+ / month</option>
+                  <option value="Under $30k / mo">Under $30,000 / month</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fAds">Monthly Paid Ad Spend *</label>
+                <select id="fAds" required>
+                  <option value="$3k - $10k / mo">$3,000 – $10,000 / month</option>
+                  <option value="$10k - $30k / mo">$10,000 – $30,000 / month</option>
+                  <option value="$30k+ / mo">$30,000+ / month</option>
+                  <option value="Organic / Under $3k">High Organic / Under $3k</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fPain">Where are you bleeding the most time or leads right now?</label>
+              <textarea id="fPain" placeholder="e.g. Leads message WhatsApp after 7 PM and go cold; Meta ads bring low-quality inquiries; staff forgets follow-up..."></textarea>
+            </div>
+
+            <button type="submit" id="applySubmitBtn" class="btn btn-red btn-lg" style="width:100%;">
+              Request Private Leak Audit &amp; Check Availability &rarr;
+            </button>
+
+            <div style="text-align:center;margin-top:12px;font-family:var(--font-mono);font-size:11px;color:var(--text-dim-dark);">
+              Confidential review · Zero spam · Direct senior engineer response within 24h
+            </div>
+
+            <div id="formError" style="display:none;background:var(--red-soft);border:1px solid var(--red-border);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:13.5px;color:#FCA5A5;"></div>
+
+            <div class="form-success" id="formSuccess">
+              <h4 id="formSuccessTitle">Application Received — Senior Review Queued</h4>
+              <p id="formSuccessMsg">Thank you. Our team has logged your brand for a private leak audit and will reach out directly within 24 hours.</p>
+              <a id="waFastTrackBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="margin-top:14px;display:inline-flex;">
+                Fast-Track via Priority WhatsApp &rarr;
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot-inner">
+      <div class="brand" style="color:#FFFFFF;">
+        <span class="brand-mark">eL</span>
+        <span>eL Systems</span>
+      </div>
+      <div>Done-For-You 24/7 Human + AI Revenue Recovery &amp; Attribution Infrastructure for Established Brand Owners.</div>
+      <div class="mono">&copy; 2026 eL Systems · Singapore · Malaysia · US</div>
+    </div>
+  </footer>
+
+  <!-- LIVE FUNNEL SCAN MODAL (Bustem-inspired interactive flow) -->
+  <div class="modal-backdrop" id="scanModal" role="dialog" aria-modal="true" aria-labelledby="scanModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeScanModal" aria-label="Close">&times;</button>
+      <div class="pill" style="margin-bottom:14px;">
+        <span class="pulse-dot red"></span>
+        <span id="scanBadgeText">Scanning Public Funnel Telemetry...</span>
+      </div>
+      <h3 id="scanModalTitle" style="margin:0 0 6px; font-size:22px; font-weight:800; letter-spacing:-0.02em;">
+        Diagnostic Preview: <span id="scanTargetLabel" style="color:#F87171;">yourbrand.com</span>
+      </h3>
+      <p id="scanSubtext" style="margin:0; font-size:14px; color:var(--text-muted-dark);">
+        Checking response-latency risk, follow-up drop-off exposure, and server-side Meta CAPI attribution readiness...
+      </p>
+
+      <div class="scan-progress">
+        <div class="scan-progress-fill" id="scanFill"></div>
+      </div>
+
+      <div class="scan-findings" id="scanFindings" style="opacity:0.35; transition:opacity 0.35s ease;">
+        <div class="finding-row">
+          <span>After-Hours WhatsApp / IG DM Latency Risk</span>
+          <span class="finding-status risk">HIGH LEAK RISK</span>
+        </div>
+        <div class="finding-row">
+          <span>Server-Side Meta CAPI &rarr; Offline Deposit Sync</span>
+          <span class="finding-status risk">BLIND SPOT DETECTED</span>
+        </div>
+        <div class="finding-row">
+          <span>90-Day Dormant Lead Reactivation Loop</span>
+          <span class="finding-status warn">REQUIRES MANUAL AUDIT</span>
+        </div>
+      </div>
+
+      <div id="scanActions" style="display:none; flex-direction:column; gap:10px;">
+        <button class="btn btn-red btn-lg" id="proceedFromScan" style="width:100%;">
+          Get Your Full 72-Hour Human + AI Leak Report &rarr;
+        </button>
+        <div style="text-align:center; font-family:var(--font-mono); font-size:11px; color:var(--text-dim-dark);">
+          Prefills your domain below for a senior engineer secret-shopper check.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Ensure all sections are always visible (no opacity:0 trap)
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+
+    // 2. Bustem-style Live Bleed Counter micro-tick
+    let bleedBase = 18450;
+    const bleedCounter = document.getElementById('liveBleedCounter');
+    setInterval(() => {
+      bleedBase += Math.floor(Math.random() * 45) + 15;
+      if (bleedBase > 24900) bleedBase = 18450;
+      if (bleedCounter) {
+        bleedCounter.textContent = `-$${bleedBase.toLocaleString()} / mo leaked`;
+      }
+    }, 3200);
+
+    // 3. Interactive Command Dashboard Tabs & Recovery Buttons
+    document.querySelectorAll('.dash-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.dash-tab').forEach((t) => t.classList.remove('active'));
+        document.querySelectorAll('.dash-panel').forEach((p) => p.classList.remove('active'));
+        tab.classList.add('active');
+        const target = document.getElementById('tab-' + tab.dataset.tab);
+        if (target) target.classList.add('active');
+      });
+    });
+
+    let recoveredTotal = 46800;
+    const kpiRecovered = document.getElementById('kpiRecovered');
+    document.querySelectorAll('.recover-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('.dash-row');
+        const val = parseInt(row.dataset.val || '0', 10);
+        recoveredTotal += val;
+        if (kpiRecovered) kpiRecovered.textContent = '$' + recoveredTotal.toLocaleString();
+        btn.outerHTML = '<span class="status-done">&#10003; Recovered &amp; CAPI Synced</span>';
+      });
+    });
+
+    // 4. Interactive Revenue Leak Calculator
+    const slLeads = document.getElementById('slLeads');
+    const slDeal = document.getElementById('slDeal');
+    const slDrop = document.getElementById('slDrop');
+
+    function updateCalc() {
+      const leads = parseInt(slLeads.value, 10);
+      const deal = parseInt(slDeal.value, 10);
+      const drop = parseInt(slDrop.value, 10);
+
+      document.getElementById('valLeads').textContent = leads.toLocaleString() + ' leads';
+      document.getElementById('valDeal').textContent = '$' + deal.toLocaleString();
+      document.getElementById('valDrop').textContent = drop + '%';
+
+      const unclosed = Math.round(leads * (drop / 100));
+      const pipeline = unclosed * deal;
+      const savedDeals = Math.max(1, Math.round(unclosed * 0.10));
+      const recoverMo = savedDeals * deal;
+      const recoverYr = recoverMo * 12;
+      const paybackDays = Math.max(3, Math.min(28, Math.round((5500 / recoverMo) * 30)));
+
+      document.getElementById('outPipeline').textContent = '$' + pipeline.toLocaleString();
+      document.getElementById('outUnclosedCount').textContent =
+        `${unclosed.toLocaleString()} warm inquiries/mo stalling without 24/7 recovery`;
+      document.getElementById('outRecover').textContent = '+$' + recoverMo.toLocaleString() + ' / mo';
+      document.getElementById('outAnnual').textContent =
+        `+$${recoverYr.toLocaleString()} annualized revenue recovered without raising ad spend`;
+      document.getElementById('outPayback').textContent =
+        paybackDays <= 7 ? '< 7 Days' : `~${paybackDays} Days`;
+    }
+    [slLeads, slDeal, slDrop].forEach((el) => el.addEventListener('input', updateCalc));
+    updateCalc();
+
+    // 5. FAQ Accordion
+    document.querySelectorAll('.faq-q').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const ans = item.querySelector('.faq-a');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach((i) => {
+          i.classList.remove('open');
+          i.querySelector('.faq-a').style.maxHeight = null;
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          ans.style.maxHeight = ans.scrollHeight + 'px';
+        }
+      });
+    });
+
+    // 6. Live Supabase Edge Function Endpoint (`highsales_gemini_intake`)
+    const HIGHSALES_API = 'https://nlrgdhpmsittuwiiindq.supabase.co/functions/v1/highsales_gemini_intake';
+    const urlParams = new URLSearchParams(window.location.search);
+    const utmMeta = {
+      utm_source: urlParams.get('utm_source') || '',
+      utm_medium: urlParams.get('utm_medium') || '',
+      utm_campaign: urlParams.get('utm_campaign') || '',
+      referrer: document.referrer || '',
+      page_url: window.location.href || '',
+    };
+
+    // Hero Live Scan Modal -> Logs to `highsales_gemini_scans` & Prefills Application Form
+    const scanForm = document.getElementById('heroScanForm');
+    const scanModal = document.getElementById('scanModal');
+    const scanFill = document.getElementById('scanFill');
+    const scanFindings = document.getElementById('scanFindings');
+    const scanActions = document.getElementById('scanActions');
+    const scanBadge = document.getElementById('scanBadgeText');
+    const scanTargetLabel = document.getElementById('scanTargetLabel');
+    const scanSubtext = document.getElementById('scanSubtext');
+    let scannedDomain = '';
+    let latestScanId = null;
+
+    scanForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      scannedDomain = document.getElementById('brandDomainInput').value.trim().replace(/^https?:\/\//i, '');
+      if (!scannedDomain) return;
+
+      // Fire-and-forget live log to Supabase `highsales_gemini_scans`
+      fetch(HIGHSALES_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'scan',
+          brand_target: scannedDomain,
+          ...utmMeta,
+        }),
+      })
+        .then((r) => r.json())
+        .then((res) => { if (res && res.scan_id) latestScanId = res.scan_id; })
+        .catch(() => {});
+
+      scanTargetLabel.textContent = scannedDomain;
+      scanBadge.textContent = 'Scanning Public Funnel Telemetry...';
+      scanSubtext.textContent = 'Checking after-hours response risk, follow-up exposure, and Meta CAPI attribution signals...';
+      scanFill.style.width = '12%';
+      scanFindings.style.opacity = '0.35';
+      scanActions.style.display = 'none';
+      scanModal.classList.add('open');
+
+      setTimeout(() => { scanFill.style.width = '58%'; }, 350);
+      setTimeout(() => { scanFill.style.width = '100%'; }, 1050);
+      setTimeout(() => {
+        scanBadge.textContent = 'Preliminary Leak Indicators Ready';
+        scanSubtext.textContent = `Based on typical high-ticket funnels like ${scannedDomain}, our engineers flagged 3 high-priority recovery points for a live human verification.`;
+        scanFindings.style.opacity = '1';
+        scanActions.style.display = 'flex';
+      }, 1350);
+    });
+
+    document.getElementById('closeScanModal').addEventListener('click', () => {
+      scanModal.classList.remove('open');
+    });
+    scanModal.addEventListener('click', (e) => {
+      if (e.target === scanModal) scanModal.classList.remove('open');
+    });
+    document.getElementById('proceedFromScan').addEventListener('click', () => {
+      scanModal.classList.remove('open');
+      const fBrand = document.getElementById('fBrand');
+      if (fBrand && scannedDomain) fBrand.value = scannedDomain;
+      document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('fName').focus(), 600);
+    });
+
+    // 7. Live Application Form Handler -> Saves to `highsales_gemini_leads` + Admin WA Alert
+    const applyForm = document.getElementById('applyForm');
+    const applySubmitBtn = document.getElementById('applySubmitBtn');
+    const formError = document.getElementById('formError');
+    const formSuccess = document.getElementById('formSuccess');
+    const formSuccessTitle = document.getElementById('formSuccessTitle');
+    const formSuccessMsg = document.getElementById('formSuccessMsg');
+    const waFastTrackBtn = document.getElementById('waFastTrackBtn');
+
+    applyForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('fName').value.trim();
+      const brandTarget = document.getElementById('fBrand').value.trim();
+      const contact = document.getElementById('fContact').value.trim();
+      const market = document.getElementById('fMarket').value;
+      const monthlyRevenue = document.getElementById('fRev').value;
+      const monthlyAdSpend = document.getElementById('fAds').value;
+      const painPoint = document.getElementById('fPain').value.trim();
+
+      formError.style.display = 'none';
+      formSuccess.style.display = 'none';
+      applySubmitBtn.disabled = true;
+      const origLabel = applySubmitBtn.innerHTML;
+      applySubmitBtn.textContent = 'Submitting to Senior Engineering Desk...';
+
+      try {
+        const res = await fetch(HIGHSALES_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'application',
+            full_name: fullName,
+            brand_target: brandTarget,
+            contact,
+            market,
+            monthly_revenue: monthlyRevenue,
+            monthly_ad_spend: monthlyAdSpend,
+            pain_point: painPoint,
+            scan_id: latestScanId,
+            ...utmMeta,
+          }),
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'Submission failed. Please try again.');
+        }
+
+        const refCode = data.ref_code || 'HSG-NEW';
+        formSuccessTitle.textContent = `Application Logged (${refCode}) — Senior Review Queued`;
+        if (data.qualification_tier === 'AUDIT_ENTRY') {
+          formSuccessMsg.textContent = `Thank you, ${fullName}. Our full 14-day Done-For-You build is reserved for brands at $30k+/mo, so our team will review ${brandTarget} (${market}) and let you know if our 72-Hour Diagnostic Audit is the right starting step.`;
+        } else {
+          formSuccessMsg.textContent = `Priority review logged for ${fullName} (${brandTarget} · ${market} · ${monthlyRevenue}). Our senior ops team has been alerted and will message you directly within 24 hours.`;
+        }
+
+        const waText = `Hi eL Systems, I just submitted application #${refCode} for ${brandTarget} (${market}, ${monthlyRevenue}). Would like to fast-track our 72-Hour Leak Audit / Fit Call.`;
+        waFastTrackBtn.href = `https://wa.me/62895325633487?text=${encodeURIComponent(waText)}`;
+
+        formSuccess.style.display = 'block';
+        applyForm.reset();
+        latestScanId = null;
+      } catch (err) {
+        formError.textContent = err.message || 'Could not reach server. Please retry or contact us directly.';
+        formError.style.display = 'block';
+      } finally {
+        applySubmitBtn.disabled = false;
+        applySubmitBtn.innerHTML = origLabel;
+      }
+    });
+  </script>
+</body>
+</html>
