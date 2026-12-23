@@ -205,8 +205,53 @@
     .nav-cta {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
     }
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-dark-strong);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .lang-pill button {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted-dark);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .lang-pill button.active {
+      background: #FFFFFF;
+      color: #09090B;
+    }
+    .survey-link-row {
+      margin-top: 12px;
+      text-align: center;
+    }
+    .survey-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green-bright);
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: background 0.15s ease;
+    }
+    .survey-link-pill:hover { background: rgba(22, 163, 74, 0.24); }
 
     /* Buttons */
     .btn {
@@ -1523,11 +1568,12 @@
     }
     @media (max-width: 640px) {
       .container { padding: 0 16px; }
-      .nav-inner { min-height: 58px; gap: 10px; }
-      .brand { gap: 8px; font-size: 14.5px; min-width: 0; white-space: nowrap; }
-      .brand-mark { width: 28px; height: 28px; font-size: 11.5px; border-radius: 7px; flex-shrink: 0; }
+      .nav-inner { min-height: 58px; gap: 8px; }
+      .brand { gap: 7px; font-size: 13.5px; min-width: 0; white-space: nowrap; }
+      .brand-mark { width: 26px; height: 26px; font-size: 11px; border-radius: 7px; flex-shrink: 0; }
       .brand-tag { display: none; }
-      .nav-cta .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 8px; }
+      .lang-pill button { padding: 4px 6px; font-size: 10px; }
+      .nav-cta .btn-sm { padding: 7px 10px; font-size: 11.5px; border-radius: 8px; }
 
       .hero { padding: 24px 0 40px; }
       .pill { font-size: 10px; padding: 5px 10px; gap: 6px; line-height: 1.35; max-width: 100%; }
@@ -1687,7 +1733,11 @@
         <a href="#engagement">Investment</a>
       </nav>
       <div class="nav-cta">
-        <a href="#apply" class="btn btn-primary btn-sm">Request Leak Audit</a>
+        <div class="lang-pill" role="group" aria-label="Language">
+          <button type="button" class="s1-lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="s1-lang-btn" data-lang="id">ID</button>
+        </div>
+        <a href="/survey?lang=en&amp;from=1" id="navAuditBtn" class="btn btn-primary btn-sm">Leak Audit</a>
       </div>
     </div>
   </header>
@@ -1725,9 +1775,14 @@
             <button type="submit" class="btn btn-red">Scan my funnel free &rarr;</button>
           </form>
           <div class="scan-meta">
-            <span><b class="ok">&#10003;</b> 100% Done-For-You (Zero software to learn)</span>
-            <span><b class="ok">&#10003;</b> Live in 14 Days</span>
-            <span><b class="ok">&#10003;</b> 24/7 Human Engineers + AI Concierge</span>
+            <span><b class="ok">&#10003;</b> <span data-i18n="meta1">100% Done-For-You (Zero software to learn)</span></span>
+            <span><b class="ok">&#10003;</b> <span data-i18n="meta2">Live in 14 Days</span></span>
+            <span><b class="ok">&#10003;</b> <span data-i18n="meta3">24/7 Human Engineers + AI Concierge</span></span>
+          </div>
+          <div class="survey-link-row">
+            <a href="/survey?lang=en&amp;from=1" id="heroSurveyLink" class="survey-link-pill">
+              <span data-i18n="heroSurvey">Take 60-Second Interactive Q&amp;A Survey &rarr; Chat Renata</span>
+            </a>
           </div>
         </div>
 
@@ -2680,10 +2735,10 @@
   <!-- MOBILE STICKY BOTTOM CTA BAR -->
   <div class="mobile-sticky-cta" id="mobileStickyCta" aria-label="Quick audit action">
     <div class="mobile-sticky-meta">
-      <strong>24/7 Human + AI Recovery</strong>
-      <span>4 Partner Slots / Month</span>
+      <strong data-i18n="stickyTitle">24/7 Human + AI Recovery</strong>
+      <span data-i18n="stickySub">4 Partner Slots / Month</span>
     </div>
-    <a href="#apply" class="btn btn-red">Free Leak Audit &rarr;</a>
+    <a href="/survey?lang=en&amp;from=1" id="stickySurveyBtn" class="btn btn-red" data-i18n="stickyBtn">60s Survey &rarr;</a>
   </div>
 
   <!-- LIVE FUNNEL SCAN MODAL (Bustem-inspired interactive flow) -->
@@ -2734,6 +2789,93 @@
   <script>
     // 1. Ensure all sections are always visible (no opacity:0 trap)
     document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+
+    // 1a. Bilingual EN / ID Switcher + Synced /survey Links
+    (function initLangS1() {
+      const qsLang = new URLSearchParams(window.location.search).get('lang');
+      const savedLang = qsLang || localStorage.getItem('fixem_lang') || 'en';
+      const orig = {};
+      const selMap = {
+        heroPill: '.hero .pill span:last-child',
+        heroH1: '.hero h1',
+        heroSub: '.hero-sub',
+        scanBtn: '#heroScanForm button[type="submit"]',
+        sec1H2: '#bleeding .sec-head h2',
+        sec1P: '#bleeding .sec-head p',
+        reliefH2: '.relief-box h2',
+        methodH2: '#method .sec-head h2',
+        qualH2: '#qualify .sec-head h2',
+        calcH2: '#calculator .sec-head h2',
+        priceH2: '#engagement .sec-head h2',
+        priceP: '#engagement .sec-head p',
+        applyH2: '#apply h2',
+        applyP: '#apply .apply-grid > div:first-child > p',
+        submitBtn: '#applySubmitBtn',
+      };
+      Object.entries(selMap).forEach(([k, sel]) => {
+        const el = document.querySelector(sel);
+        if (el) orig[k] = el.innerHTML;
+      });
+      const origI18n = {};
+      document.querySelectorAll('[data-i18n]').forEach(el => { origI18n[el.dataset.i18n] = el.innerHTML; });
+
+      const ID_COPY = {
+        heroPill: 'Spesialis Pemulihan Omset &amp; Operasional AI 24/7 · Khusus Pemilik Bisnis',
+        heroH1: 'Bisnis Anda bocor pelanggan setiap hari.<br><span class="hl-red">Kami tutup bocornya</span> <span class="hl-dim">&amp; jalankan mesinnya.</span>',
+        heroSub: 'Anda sudah keluar biaya promosi &amp; iklan—namun <strong>60% calon pembeli hilang di malam hari, telat dibalas di WhatsApp/IG, dan tidak pernah di-follow up.</strong> Kami adalah tim spesialis <strong>Manusia + AI 24/7</strong> yang membangun &amp; menjalankan semuanya untuk Anda.',
+        scanBtn: 'Analisa Bisnis Gratis &rarr;',
+        sec1H2: 'Kenapa omset bisnis Anda bocor—dan kenapa belum ada spesialis yang membereskannya.',
+        sec1P: 'Masalah Anda bukan kurang pembeli, tapi <strong>celah setelah pelanggan menghubungi</strong>. Setiap calon pembeli chat malam hari atau weekend lalu dibalas besok pagi, mereka langsung pindah ke kompetitor.',
+        reliefH2: 'Inilah tim yang selama ini Anda cari—supaya bisnis jalan tenang 24/7.',
+        methodH2: 'Kami bangun semuanya untuk Anda. Langkah demi langkah. Tanpa ribet teknis.',
+        qualH2: 'Dirancang khusus untuk Pemilik Bisnis yang siap bertumbuh cepat.',
+        calcH2: 'Lihat berapa omset yang hilang tiap bulan karena respon lambat &amp; tanpa follow-up.',
+        priceH2: 'Mulai dari audit bukti nyata, atau pasang sistem lengkap dalam 14 hari.',
+        priceP: 'Skema transparan menyesuaikan skala &amp; jumlah cabang Anda — bisa sekali pasang (setup) atau plus tim operasional 24/7.',
+        applyH2: 'Berhenti kehilangan pelanggan ke kompetitor. Isi survey singkat atau formulir ini.',
+        applyP: 'Kirim data bisnis Anda di bawah (atau gunakan Survey Tanya Jawab 60 detik). Dalam 24 jam, tim senior kami akan memetakan kebocoran dan merekomendasikan skema terbaik untuk bisnis Anda.',
+        submitBtn: 'Kirim &amp; Minta Rekomendasi Sistem &rarr;',
+      };
+      const ID_I18N = {
+        meta1: '100% Terima Beres (Tanpa ribet belajar software)',
+        meta2: 'Aktif dalam 14 Hari',
+        meta3: 'Tim Engineer Manusia + AI 24/7',
+        heroSurvey: 'Isi Survey Tanya Jawab 60 Detik &rarr; Langsung Chat Renata',
+        stickyTitle: 'Sistem AI + Tim 24/7',
+        stickySub: 'Survey Kebutuhan &amp; Harga',
+        stickyBtn: 'Isi Survey 60d &rarr;',
+      };
+
+      function applyLang(l) {
+        const isId = l === 'id';
+        localStorage.setItem('fixem_lang', isId ? 'id' : 'en');
+        document.documentElement.lang = isId ? 'id' : 'en';
+        document.querySelectorAll('.s1-lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === (isId ? 'id' : 'en')));
+
+        Object.entries(selMap).forEach(([k, sel]) => {
+          const el = document.querySelector(sel);
+          if (el) el.innerHTML = isId ? ID_COPY[k] : orig[k];
+        });
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          el.innerHTML = isId ? (ID_I18N[key] || origI18n[key]) : origI18n[key];
+        });
+
+        const surveyHref = `/survey?lang=${isId ? 'id' : 'en'}&from=1`;
+        const navBtn = document.getElementById('navAuditBtn');
+        if (navBtn) {
+          navBtn.href = surveyHref;
+          navBtn.textContent = isId ? 'Survey 60d' : 'Leak Audit';
+        }
+        const heroLink = document.getElementById('heroSurveyLink');
+        if (heroLink) heroLink.href = surveyHref;
+        const stickyBtn = document.getElementById('stickySurveyBtn');
+        if (stickyBtn) stickyBtn.href = surveyHref;
+      }
+
+      document.querySelectorAll('.s1-lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+      if (savedLang === 'id') applyLang('id');
+    })();
 
     // 1b. Mobile Sticky Bottom CTA visibility (shows after Hero, hides at #apply)
     const mobileStickyCta = document.getElementById('mobileStickyCta');

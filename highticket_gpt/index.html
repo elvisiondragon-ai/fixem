@@ -178,6 +178,12 @@ h1{font-size:clamp(38px,10.3vw,51px)}.scene{width:92%}.node{font-size:10px;lette
 #order-story figcaption{padding:22px 4px 0}
 #order-story .eyebrow{margin-bottom:12px}
 @media(max-width:900px){#order-story .grid{gap:36px;max-width:600px;margin-inline:auto}}
+.lang-pill{display:inline-flex;align-items:center;background:#eef2fb;border:1px solid #cdd9ef;border-radius:999px;padding:2px;gap:2px;flex-shrink:0}
+.lang-pill button{border:0;background:transparent;color:#4f5d78;font:700 10.5px/1 Inter,sans-serif;padding:5px 8px;border-radius:999px;cursor:pointer}
+.lang-pill button.active{background:#0c1834;color:#fff}
+.survey-cta-note{margin-top:12px;font-size:13.5px}
+.survey-cta-note a{display:inline-flex;align-items:center;gap:6px;background:#eef4ff;color:var(--blue);border:1px solid #c1d1ff;padding:7px 14px;border-radius:999px;font-weight:600}
+@media(max-width:760px){.lang-pill{margin-left:auto}nav .btn{margin-left:6px}.lang-pill button{padding:4px 6px;font-size:10px}}
 </style>
 </head>
 <body id="top">
@@ -185,8 +191,9 @@ h1{font-size:clamp(38px,10.3vw,51px)}.scene{width:92%}.node{font-size:10px;lette
 <a class="offer" data-promo hidden href="#pricing"><strong>New Year 2027</strong> &nbsp; Get 50% off your first setup through January 31. <u>See pricing →</u></a>
 <header><nav class="wrap">
 <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>EL Vision</a>
-<div id="links" class="links"><a href="#solutions">What we fix</a><a href="#method">How it works</a><a href="#fit">Who it's for</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
-<button class="btn apply">Request free trial</button><button id="menu" aria-label="Toggle menu" aria-controls="links" aria-expanded="false">☰</button>
+<div id="links" class="links"><a href="#solutions">What we fix</a><a href="#method">How it works</a><a href="#fit">Who it's for</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/survey?lang=en&amp;from=2" id="navSurveyMenu">60s Survey</a></div>
+<div class="lang-pill" role="group" aria-label="Language"><button type="button" class="s2-lang-btn active" data-lang="en">EN</button><button type="button" class="s2-lang-btn" data-lang="id">ID</button></div>
+<button class="btn apply" id="navMainCta">Free trial</button><button id="menu" aria-label="Toggle menu" aria-controls="links" aria-expanded="false">☰</button>
 </nav></header>
 <main>
 <section class="hero">
@@ -195,7 +202,8 @@ h1{font-size:clamp(38px,10.3vw,51px)}.scene{width:92%}.node{font-size:10px;lette
 <h1>Your brand is bleeding sales.<br><em>We stop the leaks.</em></h1>
 <p class="lede">We find where customers drop out between your ads, inbox and checkout. Then our team fixes it and runs the follow-up for you.</p>
 <form class="start" id="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><input type="text" inputmode="url" aria-label="Brand website" placeholder="yourbrand.com" maxlength="180" autocomplete="url"><button class="btn">Request free trial</button></form>
-<p class="note">7-day free trial · No card required · <a href="#pricing" style="color:var(--blue)">See pricing →</a></p>
+<p class="note" id="heroNote">7-day free trial · No card required · <a href="#pricing" style="color:var(--blue)">See pricing →</a></p>
+<p class="survey-cta-note"><a href="/survey?lang=en&amp;from=2" id="heroSurveyS2">Take 60-Second Interactive Q&amp;A Survey → Chat Renata</a></p>
 </div>
 <div class="scene" role="img" aria-label="EL Vision connects your Meta ads, WhatsApp conversations and Shopify orders to lead tracking, replies and payment checks.">
 <svg class="wires" viewBox="0 0 980 260" preserveAspectRatio="none" aria-hidden="true">
@@ -413,6 +421,48 @@ buttons.forEach((b,i)=>b.onclick=()=>{
  $('#tasks').replaceChildren(...tasks.map(t=>{let li=document.createElement('li');li.textContent=t;return li}));
  $('#result').textContent=result;
 });
+// Bilingual EN / ID Switcher + Synced /survey Links
+(function initLangS2(){
+ const qsLang=new URLSearchParams(window.location.search).get('lang');
+ const savedLang=qsLang||localStorage.getItem('fixem_lang')||'en';
+ const orig={};
+ const map={
+  badge:'.hero .badge',h1:'.hero h1',lede:'.hero .lede',startBtn:'#start .btn',
+  navBtn:'#navMainCta',heroNote:'#heroNote',solH2:'#solutions h2',solIntro:'#solutions .intro',
+  methH2:'#method h2',priceH2:'#pricing h2',priceIntro:'#pricing .intro',
+  surveyLink:'#heroSurveyS2',surveyMenu:'#navSurveyMenu'
+ };
+ Object.entries(map).forEach(([k,s])=>{const el=$(s);if(el)orig[k]=el.innerHTML;});
+ const ID={
+  badge:'Khusus pemilik bisnis yang ingin scale &amp; tutup kebocoran omset',
+  h1:'Bisnis Anda bocor penjualan.<br><em>Kami tutup kebocorannya.</em>',
+  lede:'Kami temukan di mana calon pembeli hilang antara iklan, chat WhatsApp/IG, dan pembayaran. Lalu tim kami perbaiki dan jalankan follow-up 24/7 untuk Anda.',
+  startBtn:'Mulai 7 Hari Uji Coba',
+  navBtn:'Survey 60d',
+  heroNote:'Uji coba 7 hari · Tanpa kartu kredit · <a href="#pricing" style="color:var(--blue)">Lihat harga →</a>',
+  solH2:'Semua pegang channel sendiri.<br>Siapa yang jaga <em>sampai closing?</em>',
+  solIntro:'Agensi hanya lihat klik. Admin hanya lihat chat. Keuangan lihat order belum bayar. Ketika tidak ada yang menyambungkannya, beban jatuh ke Owner. Kami ambil alih itu.',
+  methH2:'Dibangun untuk brand Anda.<br><em>Dijalankan tim kami.</em>',
+  priceH2:'Harga jelas sesuai skala.<br><em>Tanpa biaya tersembunyi.</em>',
+  priceIntro:'Pilih paket sekali pasang (setup) atau tambahkan tim operasional &amp; AI 24/7 bulanan sesuai kebutuhan bisnis Anda.',
+  surveyLink:'Isi Survey Tanya Jawab 60 Detik → Langsung Chat Renata',
+  surveyMenu:'Survey 60 Detik'
+ };
+ function setS2Lang(l){
+  const isId=l==='id';
+  localStorage.setItem('fixem_lang',isId?'id':'en');
+  document.documentElement.lang=isId?'id':'en';
+  document.querySelectorAll('.s2-lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===(isId?'id':'en')));
+  Object.entries(map).forEach(([k,s])=>{const el=$(s);if(el)el.innerHTML=isId?ID[k]:orig[k];});
+  const url=`/survey?lang=${isId?'id':'en'}&from=2`;
+  const sl=$('#heroSurveyS2');if(sl)sl.href=url;
+  const sm=$('#navSurveyMenu');if(sm)sm.href=url;
+  const nb=$('#navMainCta');
+  if(nb){nb.onclick=isId?()=>{window.location.href=url;}:requestReview;}
+ }
+ document.querySelectorAll('.s2-lang-btn').forEach(b=>b.addEventListener('click',()=>setS2Lang(b.dataset.lang)));
+ if(savedLang==='id')setS2Lang('id');
+})();
 </script>
 </body>
 </html>
