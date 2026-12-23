@@ -8,6 +8,61 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Meta Pixel Code (Aether: 1572796670108871) + CAPI Helper -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    window.__FIXEM_PIXEL_ID = '1572796670108871';
+    window.__FIXEM_CAPI_URL = 'https://nlrgdhpmsittuwiiindq.supabase.co/functions/v1/capi-universal';
+    window.__fixemGetCookie = function(name) {
+      var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+      return m ? decodeURIComponent(m[1]) : '';
+    };
+    window.__fixemFbc = function() {
+      var existing = window.__fixemGetCookie('_fbc');
+      if (existing) return existing;
+      var fbclid = new URLSearchParams(window.location.search).get('fbclid');
+      return fbclid ? ('fb.1.' + Date.now() + '.' + fbclid) : '';
+    };
+    window.__fixemTrack = function(eventName, customData, userData) {
+      var eventId = 'fx1_' + eventName.toLowerCase() + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      if (window.fbq) fbq('track', eventName, customData || {}, { eventID: eventId });
+      try {
+        fetch(window.__FIXEM_CAPI_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          keepalive: true,
+          body: JSON.stringify({
+            pixelId: window.__FIXEM_PIXEL_ID,
+            eventName: eventName,
+            eventId: eventId,
+            eventSourceUrl: window.location.href,
+            userData: Object.assign({ fbp: window.__fixemGetCookie('_fbp'), fbc: window.__fixemFbc() }, userData || {}),
+            customData: customData || {}
+          })
+        }).catch(function(){});
+      } catch (e) {}
+    };
+    fbq('init', window.__FIXEM_PIXEL_ID);
+    fbq('track', 'PageView');
+    window.__fixemTrack('ViewContent', { content_name: 'Fixem Server 1', content_category: 'server-1', value: 4500, currency: 'USD' });
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1572796670108871&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
+
+  <!-- Microsoft Clarity (zq8wggo0u3) -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zq8wggo0u3");
+    window.clarity("set", "product", "fixem");
+    window.clarity("set", "server", "server-1");
+  </script>
   <style>
     :root {
       --bg-dark: #09090B;
@@ -2696,6 +2751,15 @@
           formSuccessMsg.textContent = `Thank you, ${fullName}. Our full 14-day Done-For-You build is reserved for brands at $30k+/mo, so our team will review ${brandTarget} (${market}) and let you know if our 72-Hour Diagnostic Audit is the right starting step.`;
         } else {
           formSuccessMsg.textContent = `Priority review logged for ${fullName} (${brandTarget} · ${market} · ${monthlyRevenue}). Our senior ops team has been alerted and will message you directly within 24 hours.`;
+          // Qualified-Only Meta Pixel + CAPI Lead Event ($30k+/mo brand owners only)
+          if (window.__fixemTrack) {
+            const isEmail = contact.includes('@');
+            window.__fixemTrack(
+              'Lead',
+              { content_name: 'Fixem Server 1 Qualified Lead', content_category: 'server-1', value: 4500, currency: 'USD' },
+              isEmail ? { email: contact, fn: fullName } : { phone: contact, fn: fullName }
+            );
+          }
         }
 
         const waText = `Hi eL Systems, I just submitted application #${refCode} for ${brandTarget} (${market}, ${monthlyRevenue}). Would like to fast-track our 72-Hour Leak Audit / Fit Call.`;

@@ -5,6 +5,33 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EL Vision — Sales Operations for Brand Owners</title>
 <meta name="description" content="We find and fix missed enquiries, stalled checkouts and unreliable sales tracking for established brands. Get a private review of your sales process.">
+<!-- Meta Pixel Code (Aether: 1572796670108871) + CAPI Helper -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+window.__FIXEM_PIXEL_ID='1572796670108871';
+window.__FIXEM_CAPI_URL='https://nlrgdhpmsittuwiiindq.supabase.co/functions/v1/capi-universal';
+window.__fixemGetCookie=function(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):''};
+window.__fixemFbc=function(){var c=window.__fixemGetCookie('_fbc');if(c)return c;var q=new URLSearchParams(location.search).get('fbclid');return q?('fb.1.'+Date.now()+'.'+q):''};
+window.__fixemTrack=function(ev,cd,ud){
+  var eid='fx2_'+ev.toLowerCase()+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+  if(window.fbq)fbq('track',ev,cd||{},{eventID:eid});
+  try{fetch(window.__FIXEM_CAPI_URL,{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({pixelId:window.__FIXEM_PIXEL_ID,eventName:ev,eventId:eid,eventSourceUrl:location.href,userData:Object.assign({fbp:window.__fixemGetCookie('_fbp'),fbc:window.__fixemFbc()},ud||{}),customData:cd||{}})}).catch(function(){})}catch(e){}
+};
+fbq('init',window.__FIXEM_PIXEL_ID);
+fbq('track','PageView');
+window.__fixemTrack('ViewContent',{content_name:'Fixem Server 2',content_category:'server-2',value:2500,currency:'USD'});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1572796670108871&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
+<!-- Microsoft Clarity (zq8wggo0u3) -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zq8wggo0u3");
+window.clarity("set","product","fixem");
+window.clarity("set","server","server-2");
+</script>
 <style>
 *{box-sizing:border-box}
 :root{--blue:#2158f5;--ink:#0b152d;--muted:#53617a;--line:#dfe6f1}
@@ -341,6 +368,10 @@ $('#review').onsubmit=async e=>{
    if(!res.ok)throw Error();
    const amount=await res.json();
    if(!({trial:[0],setup:[1250,2500],care:[850]})[data.p_plan].includes(amount))throw Error();
+   // Qualified-Only Meta Pixel + CAPI Lead Event ($30k+/mo brand owners only)
+   if(window.__fixemTrack && data.p_monthly_sales && data.p_monthly_sales!=='under_30k'){
+     window.__fixemTrack('Lead',{content_name:'Fixem Server 2 Qualified Lead',content_category:'server-2',value:amount||2500,currency:'USD'},{email:data.p_email});
+   }
    $('#nextSteps').textContent=data.p_plan==='trial'?
      'We’ll contact you by email to arrange your demo. Your seven days start when the demo is delivered.':
      'Your request is for '+(data.p_plan==='care'?'managed care':'setup')+' at $'+amount.toLocaleString('en-US')+(data.p_plan==='care'?'/month':'')+'. We’ll confirm the scope by email. No payment has been taken.';
