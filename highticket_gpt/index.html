@@ -345,7 +345,7 @@ $('#start').onsubmit=e=>{e.preventDefault();requestReview()};
 $('.close').onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal && !modal.matches(':hover')) modal.close()};
 $('#site').oninput=e=>e.target.setCustomValidity('');
-const intakeURL='https://nlrgdhpmsittuwiiindq.supabase.co/rest/v1/rpc/highsales_gpt_submit';
+const intakeURL='https://nlrgdhpmsittuwiiindq.supabase.co/functions/v1/highsales_gpt_intake';
 const publicKey='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5scmdkaHBtc2l0dHV3aWlpbmRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ0NDM2MDUsImV4cCI6MjA4OTgwMzYwNX0.2zDvAe28Ho3BWUZC2Sxk7-PopwW0do2139xelPgEwLo';
 $('#done').onclick=()=>modal.close();
 $('#review').onsubmit=async e=>{
@@ -366,7 +366,8 @@ $('#review').onsubmit=async e=>{
  try{
    const res=await fetch(intakeURL,{method:'POST',headers:{apikey:publicKey,Authorization:'Bearer '+publicKey,'Content-Type':'application/json'},body:JSON.stringify(data),signal:ctl.signal});
    if(!res.ok)throw Error();
-   const amount=await res.json();
+   const payload=await res.json();
+   const amount=typeof payload==='number'?payload:payload.amount;
    if(!({trial:[0],setup:[1250,2500],care:[850]})[data.p_plan].includes(amount))throw Error();
    // Qualified-Only Meta Pixel + CAPI Lead Event ($30k+/mo brand owners only)
    if(window.__fixemTrack && data.p_monthly_sales && data.p_monthly_sales!=='under_30k'){
